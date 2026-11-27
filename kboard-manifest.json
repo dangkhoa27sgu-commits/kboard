@@ -1,15 +1,15 @@
 {
-  "version": "0.9.0-ipad2",
-  "build": "20261127092723-1d1c4c",
-  "built": "2026-11-27T09:27:44.757Z",
+  "version": "0.9.0-ipad3a",
+  "build": "20261127134818-197bd5",
+  "built": "2026-11-27T13:48:36.455Z",
   "files": {
     "kboard.js": {
-      "bytes": 1191563,
-      "v": "d096435e65"
+      "bytes": 1197560,
+      "v": "37ece8b144"
     },
     "kboard.css": {
-      "bytes": 319283,
-      "v": "ba4d0d9e7e"
+      "bytes": 321342,
+      "v": "a22270ec14"
     },
     "katex.min.js": {
       "bytes": 272537,
@@ -17,59 +17,59 @@
     },
     "kboard-li.js": {
       "bytes": 333660,
-      "v": "6269e7d111"
+      "v": "7cb2afd387"
     },
     "kboard-hoa.js": {
       "bytes": 704061,
-      "v": "6f786700dd"
+      "v": "a2ef4f2515"
     },
     "kboard-sinh.js": {
       "bytes": 574236,
-      "v": "685da034ec"
+      "v": "1b2cc55065"
     },
     "kboard-anh.js": {
       "bytes": 181606,
-      "v": "89ef4e188d"
+      "v": "48274e0685"
     },
     "kboard-maytinh.js": {
       "bytes": 160933,
-      "v": "17c228a66d"
+      "v": "976092c09b"
     },
     "kboard-word.js": {
       "bytes": 152295,
-      "v": "b5a0ff10dc"
+      "v": "b0fc41708f"
     },
     "kboard-hinh.js": {
       "bytes": 338390,
-      "v": "fc7565566f"
+      "v": "117c0ea82c"
     },
     "kboard-saoluu.js": {
       "bytes": 15433,
-      "v": "c025cd2017"
+      "v": "fc6d193a07"
     },
     "kboard-nganhang.js": {
-      "bytes": 32186,
-      "v": "bf3a20ea16"
+      "bytes": 32188,
+      "v": "8b6bdb620f"
     },
     "kboard-bbt.js": {
       "bytes": 10243,
-      "v": "2ebcccba94"
+      "v": "37a53b8f72"
     },
     "kboard-catpdf.js": {
       "bytes": 17372,
-      "v": "c78365e33d"
+      "v": "b9b6c3893a"
     },
     "kboard-dunghinh.js": {
-      "bytes": 108568,
-      "v": "0206f6a2aa"
+      "bytes": 108578,
+      "v": "18eed5584e"
     },
     "kboard-lophoc.js": {
       "bytes": 17810,
-      "v": "88615e76d7"
+      "v": "2549eee880"
     },
     "cau-noi.js": {
-      "bytes": 7341,
-      "v": "36a7172635"
+      "bytes": 7342,
+      "v": "40b0597d6f"
     }
   }
 }

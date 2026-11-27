@@ -5,15 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
+<!-- (Đợt 3A) mở từ Màn hình chính: vẽ tràn dưới thanh trạng thái (thanh công cụ tự lùi theo safe-area) -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="K-Board" />
 <title>K-Board — Bảng dạy học</title>
 <!-- Tệp này do `npm run build` sinh ra (dist/bang.html) từ deploy/bang.template.html.
-     Phiên bản K-Board 0.9.0-ipad2. Đặt cạnh index.html của KMath (cùng miền) hoặc mở thẳng. -->
+     Phiên bản K-Board 0.9.0-ipad3a. Đặt cạnh index.html của KMath (cùng miền) hoặc mở thẳng. -->
 <style>
   html, body { margin: 0; height: 100%; background: #0b0f14; overflow: hidden; overscroll-behavior: none; }
+  /* (Đợt 3A) chiều cao thật của khung nhìn (Safari: 100% / 100vh tính cả thanh địa chỉ) */
+  body { height: 100dvh; }
   /* iPad: khong boi chon / menu giu lau / vet sang ngoai o nhap lieu; khong keo dan hoi ca trang */
   body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
   input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
-  #kboard-host { position: absolute; inset: 0; }
+  #kboard-host { position: fixed; inset: 0; }
 </style>
 <meta name="theme-color" content="#1e3a8a" />
 <!-- (Đợt A5) Cài lên màn hình nền + chạy khi mất mạng: manifest + sw.js nằm cùng thư mục bang.html -->
@@ -22,14 +27,14 @@
 <link rel="apple-touch-icon" href="icons/kboard-192.png" />
 <!-- KaTeX CSS + phông .woff2 chép sẵn trong dist/katex/ (không cần CDN) -->
 <link rel="stylesheet" href="katex/katex.min.css?v=c9eac1c75c" />
-<link rel="stylesheet" href="kboard.css?v=ba4d0d9e7e" />
+<link rel="stylesheet" href="kboard.css?v=a22270ec14" />
 </head>
 <body>
   <div id="kboard-host"></div>
   <!-- KaTeX trước, lõi K-Board sau. Gói môn / máy tính / Word / Hình 3D (kboard-*.js) tự nạp
        từ cùng thư mục với kboard.js khi cần. -->
   <script src="katex.min.js?v=a29d2961d3"></script>
-  <script src="kboard.js?v=d096435e65"></script>
+  <script src="kboard.js?v=37ece8b144"></script>
   <script>
     (function () {
       var host = document.getElementById('kboard-host');
@@ -42,6 +47,6 @@
   </script>
   <!-- (Đợt B1) Cầu nối KMath: phiên đăng nhập Firebase dùng chung với index.html (cùng miền), mức tài
        khoản, khoá ngân hàng. Là module => chạy sau K-Board; mất mạng / lỗi thì K-Board vẫn dạy bình thường. -->
-  <script type="module" src="cau-noi.js?v=36a7172635"></script>
+  <script type="module" src="cau-noi.js?v=40b0597d6f"></script>
 </body>
 </html>
