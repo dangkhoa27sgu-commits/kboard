@@ -1,15 +1,15 @@
 {
   "version": "0.9.0-ipad3a",
-  "build": "20261128060112-a9737f",
-  "built": "2026-11-28T06:01:32.072Z",
+  "build": "20261204083648-0d88e4",
+  "built": "2026-12-04T08:37:08.334Z",
   "files": {
     "kboard.js": {
       "bytes": 1198482,
-      "v": "b4054d89d7"
+      "v": "9dc965cd6d"
     },
     "kboard.css": {
-      "bytes": 352784,
-      "v": "28242df6f4"
+      "bytes": 357447,
+      "v": "c889946d1e"
     },
     "katex.min.js": {
       "bytes": 272537,
@@ -17,67 +17,67 @@
     },
     "kboard-li.js": {
       "bytes": 333660,
-      "v": "384727073d"
+      "v": "91d646d60c"
     },
     "kboard-hoa.js": {
       "bytes": 704061,
-      "v": "047fccaf1d"
+      "v": "7725a013e7"
     },
     "kboard-sinh.js": {
       "bytes": 574236,
-      "v": "762c2e6962"
+      "v": "c0feae86e6"
     },
     "kboard-anh.js": {
       "bytes": 181606,
-      "v": "5b560d299d"
+      "v": "49682f7b1f"
     },
     "kboard-maytinh.js": {
-      "bytes": 160933,
-      "v": "d271f7632e"
+      "bytes": 161350,
+      "v": "395b9c2070"
     },
     "kboard-word.js": {
       "bytes": 152295,
-      "v": "4eda3fa0d7"
+      "v": "dcd2f9550b"
     },
     "kboard-hinh.js": {
       "bytes": 341870,
-      "v": "0de1cf7031"
+      "v": "5454063293"
     },
     "kboard-saoluu.js": {
       "bytes": 15433,
-      "v": "fe781df305"
+      "v": "a62f707c86"
     },
     "kboard-nganhang.js": {
       "bytes": 32188,
-      "v": "c88160f34f"
+      "v": "3c8edda3ca"
     },
     "kboard-bbt.js": {
       "bytes": 10243,
-      "v": "e83d4b3fe1"
+      "v": "bc6ebb5dfd"
     },
     "kboard-catpdf.js": {
       "bytes": 17372,
-      "v": "296daf394a"
+      "v": "5a076f9d37"
     },
     "kboard-dunghinh.js": {
       "bytes": 108578,
-      "v": "4270a818d0"
+      "v": "e5c0432f84"
     },
     "kboard-lophoc.js": {
       "bytes": 17810,
-      "v": "0128eddc8d"
+      "v": "a1d07ef861"
     },
     "kboard-congthuc.js": {
       "bytes": 37994,
-      "v": "7fa033bc5f"
+      "v": "312739f1ae"
     },
     "kboard-tronxoay.js": {
       "bytes": 27805,
-      "v": "3e1bfa146a"
+      "v": "274df1761d"
     },
     "cau-noi.js": {
       "bytes": 7342,
-      "v": "fdb7ce6d6a"
+      "v": "8ed36f0e75"
     }
   }
 }
