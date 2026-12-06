@@ -1,0 +1,42 @@
+{
+  "name": "K-Board — Bảng dạy học",
+  "short_name": "K-Board",
+  "description": "Bảng dạy học Toán và các môn THPT — chạy được khi mất mạng.",
+  "lang": "vi",
+  "start_url": "./bang.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "background_color": "#0b0f14",
+  "theme_color": "#1e3a8a",
+  "version": "0.9.0-ipad3a",
+  "icons": [
+    {
+      "src": "icons/kboard.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/kboard-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/kboard-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/kboard-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
