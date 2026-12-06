@@ -26,15 +26,15 @@
 <link rel="icon" href="icons/kboard.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="icons/kboard-192.png" />
 <!-- KaTeX CSS + phông .woff2 chép sẵn trong dist/katex/ (không cần CDN) -->
-<link rel="stylesheet" href="katex/katex.min.css?v=c9eac1c75c" />
-<link rel="stylesheet" href="kboard.css?v=42636fbf89" />
+<link rel="stylesheet" href="https://dangkhoa27sgu-commits.github.io/kboard/katex/katex.min.css?v=c9eac1c75c" />
+<link rel="stylesheet" href="https://dangkhoa27sgu-commits.github.io/kboard/kboard.css?v=bc157f5f19" />
 </head>
 <body>
   <div id="kboard-host"></div>
   <!-- KaTeX trước, lõi K-Board sau. Gói môn / máy tính / Word / Hình 3D (kboard-*.js) tự nạp
        từ cùng thư mục với kboard.js khi cần. -->
-  <script src="katex.min.js?v=a29d2961d3"></script>
-  <script src="kboard.js?v=9547169578"></script>
+  <script src="https://dangkhoa27sgu-commits.github.io/kboard/katex.min.js?v=a29d2961d3"></script>
+  <script src="https://dangkhoa27sgu-commits.github.io/kboard/kboard.js?v=3e6696eec0"></script>
   <script>
     (function () {
       var host = document.getElementById('kboard-host');
@@ -47,6 +47,6 @@
   </script>
   <!-- (Đợt B1) Cầu nối KMath: phiên đăng nhập Firebase dùng chung với index.html (cùng miền), mức tài
        khoản, khoá ngân hàng. Là module => chạy sau K-Board; mất mạng / lỗi thì K-Board vẫn dạy bình thường. -->
-  <script type="module" src="cau-noi.js?v=df2ecda5e9"></script>
+  <script type="module" src="https://dangkhoa27sgu-commits.github.io/kboard/cau-noi.js?v=c7f93edd4c"></script>
 </body>
 </html>
