@@ -31,6 +31,8 @@
   <h2>3. Dữ liệu chỉ gửi đi khi bạn dùng tính năng cần mạng</h2>
   <ul>
     <li><b>Đăng nhập tài khoản</b> (không bắt buộc): khi bạn đăng nhập, địa chỉ email và mã tài khoản được xử lý qua Google Firebase để mở các tính năng của tài khoản (ví dụ ngân hàng câu hỏi). Không đăng nhập thì ứng dụng vẫn dùng được ở chế độ Khách.</li>
+    <li><b>Dùng thử và kích hoạt</b>: để tính 7 ngày dùng thử và kích hoạt bản quyền, ứng dụng tạo một <b>mã máy</b> (dạng KB-XXXX-XXXX). Trên Windows, mã này được băm một chiều (SHA-256) từ mã định danh cài đặt Windows, nên không thể suy ngược ra thông tin phần cứng hay danh tính của bạn. Mã máy, ngày bắt đầu dùng thử, loại thiết bị (ví dụ "App Windows") và tình trạng kích hoạt được lưu trên Google Firebase. Thông tin này chỉ dùng để kích hoạt, không dùng cho quảng cáo.</li>
+    <li><b>Micrô và quay màn hình</b> (chỉ khi bạn bấm "Quay bài giảng" trong Lớp học): hình và tiếng được ghi thành tệp <b>ngay trên máy</b>, không gửi đi đâu.</li>
     <li><b>Cập nhật ứng dụng</b>: ứng dụng tải bản K-Board mới từ GitHub Pages. Việc tải này không kèm thông tin cá nhân.</li>
     <li><b>Phông chữ</b>: một số phông chữ viết tay được tải từ Google Fonts khi bạn chọn dùng chúng.</li>
     <li><b>Mô hình nhận dạng chữ</b> (iPad): mô hình tiếng Việt khoảng 20 MB được tải một lần từ Google, sau đó chạy không cần mạng.</li>
