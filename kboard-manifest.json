@@ -1,11 +1,11 @@
 {
   "version": "0.9.0-ipad3a",
-  "build": "20261212175807-698cb5",
-  "built": "2026-12-12T17:58:32.480Z",
+  "build": "20261213021333-3cd045",
+  "built": "2026-12-13T02:13:52.813Z",
   "files": {
     "kboard.js": {
       "bytes": 1230513,
-      "v": "4cc19390ec"
+      "v": "f6412a1560"
     },
     "kboard.css": {
       "bytes": 406546,
@@ -17,95 +17,95 @@
     },
     "kboard-li.js": {
       "bytes": 155397,
-      "v": "26ace09511"
+      "v": "80efcf2591"
     },
     "kboard-hoa.js": {
       "bytes": 332624,
-      "v": "6027a36033"
+      "v": "9bc894836b"
     },
     "kboard-sinh.js": {
-      "bytes": 259137,
-      "v": "3c4e085d20"
+      "bytes": 259133,
+      "v": "838198239e"
     },
     "kboard-anh.js": {
-      "bytes": 88154,
-      "v": "09b62d1009"
+      "bytes": 88150,
+      "v": "b3280eacea"
     },
     "kboard-maytinh.js": {
-      "bytes": 72412,
-      "v": "c44cca9198"
+      "bytes": 72416,
+      "v": "60102e5d92"
     },
     "kboard-word.js": {
       "bytes": 80487,
-      "v": "15895b92d0"
+      "v": "a36072b4bd"
     },
     "kboard-hinh.js": {
-      "bytes": 173939,
-      "v": "cc7239bace"
+      "bytes": 173935,
+      "v": "66b0b1e1c9"
     },
     "kboard-saoluu.js": {
       "bytes": 15433,
-      "v": "8e7b8a998a"
+      "v": "9f9f143768"
     },
     "kboard-nganhang.js": {
-      "bytes": 64100,
-      "v": "fdbcf4c3ad"
+      "bytes": 64798,
+      "v": "397a4a95a7"
     },
     "kboard-bbt.js": {
-      "bytes": 5836,
-      "v": "01ce3c1974"
+      "bytes": 5832,
+      "v": "7377517f12"
     },
     "kboard-catpdf.js": {
-      "bytes": 9891,
-      "v": "2f5afcaa4a"
+      "bytes": 9887,
+      "v": "3482b19a91"
     },
     "kboard-dunghinh.js": {
-      "bytes": 46365,
-      "v": "c4eb5c3f2e"
+      "bytes": 46361,
+      "v": "079dec1984"
     },
     "kboard-lophoc.js": {
       "bytes": 9401,
-      "v": "05b2d2fa7c"
+      "v": "69ebb4275f"
     },
     "kboard-congthuc.js": {
-      "bytes": 17787,
-      "v": "8830eca19c"
+      "bytes": 17783,
+      "v": "94c5322115"
     },
     "kboard-tronxoay.js": {
       "bytes": 16403,
-      "v": "ffcbf27e38"
+      "v": "014f9ec094"
     },
     "kboard-ipad.js": {
       "bytes": 4229,
-      "v": "eccdc70805"
+      "v": "92c4376f47"
     },
     "kboard-ipadui.js": {
       "bytes": 65951,
-      "v": "1a49167401"
+      "v": "1cc19ed10b"
     },
     "kboard-kytoan.js": {
       "bytes": 18734,
-      "v": "a1324922e5"
+      "v": "c8224e19c4"
     },
     "kboard-kieubut.js": {
       "bytes": 12727,
-      "v": "d520458f63"
+      "v": "752ea527c8"
     },
     "kboard-nhandan.js": {
       "bytes": 32275,
-      "v": "7d4623c7d8"
+      "v": "4a25fa6abb"
     },
     "kboard-vietay.js": {
       "bytes": 15135,
-      "v": "40679b818c"
+      "v": "3c229c4d58"
     },
     "kboard-xuat.js": {
       "bytes": 12049,
-      "v": "c09cbcfd0d"
+      "v": "0cc8d14662"
     },
     "cau-noi.js": {
-      "bytes": 65372,
-      "v": "8e0248a2ab"
+      "bytes": 65915,
+      "v": "af8db14e00"
     }
   }
 }
