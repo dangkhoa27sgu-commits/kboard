@@ -1,0 +1,8 @@
+Be Vietnam Pro — Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+Full license text: https://openfontlicense.org/open-font-license-official-text/
+
+Tệp .woff2 trong thư mục này tải nguyên vẹn từ Google Fonts (fonts.gstatic.com), không chỉnh sửa;
+K-Board đóng kèm để giao diện chạy được khi không có mạng. Phông được phép dùng, chép, phát hành kèm phần mềm
+(kể cả bán), miễn là không bán riêng tệp phông và giữ thông báo bản quyền / giấy phép này.
