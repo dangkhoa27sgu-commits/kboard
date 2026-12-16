@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Board Bảng viết — Viết mượt tay · Vẽ chuẩn nét · Dạy thông minh</title>
+<meta name="description" content="K-Board: bảng viết tay dạy học cho giáo viên Toán, Lý, Hoá, Sinh, Anh. Vẽ hình 3D, đồ thị, bảng biến thiên, công thức, kèm 28.000+ câu hỏi ngân hàng KMath. Dùng thử 7 ngày miễn phí.">
+<meta property="og:title" content="K-Board Bảng viết — Viết mượt tay · Vẽ chuẩn nét · Dạy thông minh">
+<meta property="og:description" content="Viết tay mượt, vẽ hình 3D trong vài giây, chèn đề từ ngân hàng 28.000+ câu KMath, chèn file Word, TeX tách câu hỏi tự động. Dùng thử 7 ngày.">
+<meta name="theme-color" content="#04241d">
+<link rel="canonical" href="https://dangkhoa27sgu-commits.github.io/kboard/">
+<link rel="icon" type="image/png" href="gt/favicon.png">
+<link rel="apple-touch-icon" href="gt/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dangkhoa27sgu-commits.github.io/kboard/">
+<meta property="og:image" content="https://dangkhoa27sgu-commits.github.io/kboard/gt/chia-se.jpg">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"K-Board Bảng viết","applicationCategory":"EducationalApplication","operatingSystem":"Windows 10, Windows 11, Web","description":"Bảng viết tay dạy học cho giáo viên: vẽ hình 3D, đồ thị, bảng biến thiên, chèn đề từ ngân hàng 28.000+ câu KMath, chèn file Word, TeX tách câu hỏi tự động.","offers":{"@type":"Offer","price":"35000","priceCurrency":"VND"},"downloadUrl":"https://apps.microsoft.com/detail/9P5Z2DP0W945","url":"https://dangkhoa27sgu-commits.github.io/kboard/"}</script>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+/* Đợt 23: phông giao diện Be Vietnam Pro (SIL OFL 1.1 — assets/fonts/OFL.txt), đóng kèm để chạy không cần mạng */
+:root{
+  --x1:#0d8064;--x2:#0b5a46;--x3:#06342a;--x4:#13a37c;--mint:#5fe0b5;--mint2:#c9f5e5;
+  --vang:#f5c84c;--hong:#ff7aa2;--tim:#8b7bff;--lam:#4aa8ff;--cam:#ff9a5c;
+  --den:#03201a;--chu:#0f221e;--mo:#5b6e6a;--nen:#f3f8f6;--vien:#e1ebe7;
+  --ease:cubic-bezier(.2,.9,.25,1);--nay:cubic-bezier(.2,1.5,.4,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;color:var(--chu);background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.khung{max-width:1200px;margin:0 auto;padding:0 24px}
+::selection{background:var(--mint);color:var(--den)}
+
+/* ---------- con trỏ sáng + tiến độ ---------- */
+#tienDo{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--mint),var(--vang),var(--hong));box-shadow:0 0 12px var(--mint)}
+.nhap{position:relative;z-index:61;background:#f5c84c;color:#3b2a00;text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
+
+/* ---------- thanh trên ---------- */
+.bt{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1160px,calc(100% - 28px));border-radius:20px;transition:background .4s,box-shadow .4s,top .4s,border-color .4s;border:1px solid transparent}
+.bt .vao{display:flex;align-items:center;gap:22px;height:64px;padding:0 10px 0 18px}
+.bt.cuon{top:10px;background:#062c24cc;backdrop-filter:blur(18px) saturate(1.6);border-color:#ffffff1a;box-shadow:0 20px 50px -20px #000a}
+.bt.sang{background:#ffffffd9;border-color:var(--vien);box-shadow:0 20px 50px -24px #0b5a4655}
+.ten{display:flex;align-items:center;gap:11px;font-weight:700;font-size:20px;letter-spacing:-.3px;color:#fff;transition:color .4s}
+.bt.sang .ten{color:var(--chu)}
+.ten img{width:36px;height:36px;border-radius:11px;box-shadow:0 0 0 1px #ffffff30,0 8px 20px #0006;transition:transform .6s var(--nay)}
+.ten:hover img{transform:rotate(-10deg) scale(1.1)}
+.bt nav{display:flex;gap:2px;margin-left:auto}
+.bt nav a{position:relative;padding:8px 14px;border-radius:12px;font-size:14.5px;font-weight:500;color:#cfeee2;transition:color .25s,background .25s}
+.bt.sang nav a{color:#3d5357}
+.bt nav a:hover{background:#ffffff14;color:#fff}.bt.sang nav a:hover{background:#e8f6f0;color:var(--x1)}
+.bt nav a.on{color:var(--mint)}.bt.sang nav a.on{color:var(--x1)}
+
+/* ---------- nút ---------- */
+.n{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;padding:14px 24px;font-weight:600;font-size:15.5px;border:0;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .3s var(--nay),box-shadow .3s,background .3s;white-space:nowrap}
+.n svg{width:20px;height:20px;flex:none}
+.n.chinh{background:linear-gradient(135deg,#7af0c6,var(--x4) 45%,var(--x1));color:#022018;box-shadow:0 0 0 1px #ffffff40 inset,0 14px 34px -10px #13a37cbb}
+.n.chinh:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#ffffffa0 50%,transparent 70%);transform:translateX(-130%);animation:quet 4.5s 1.5s infinite}
+@keyframes quet{0%,60%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.n.chinh:hover{box-shadow:0 0 0 1px #ffffff60 inset,0 22px 44px -12px #13a37cee}
+.n.kinh{background:#ffffff12;color:#fff;box-shadow:0 0 0 1px #ffffff33 inset;backdrop-filter:blur(8px)}
+.n.kinh:hover{background:#ffffff22}
+.n.vien{background:#fff;color:var(--x1);box-shadow:0 0 0 1.5px var(--x1) inset}
+.n.vien:hover{background:#effaf5}
+.n.sap{background:#eef2f1;color:#8a9a9c;cursor:default;box-shadow:none}
+.n.nho{padding:9px 16px;font-size:14px;border-radius:12px}
+.gon{position:absolute;border-radius:50%;background:#ffffff80;transform:scale(0);animation:gon .65s ease-out forwards;pointer-events:none}
+@keyframes gon{to{transform:scale(4);opacity:0}}
+
+/* ================= HERO (bảng đen) ================= */
+.hero{position:relative;background:var(--den);color:#fff;padding:150px 0 0;overflow:hidden;isolation:isolate}
+.hero:before{content:'';position:absolute;inset:0;z-index:-3;background:
+  radial-gradient(50% 40% at 50% 0%,#13a37c55,transparent 70%),
+  radial-gradient(30% 30% at 12% 30%,#8b7bff22,transparent 70%),
+  radial-gradient(30% 30% at 88% 35%,#f5c84c1c,transparent 70%),
+  radial-gradient(60% 40% at 50% 100%,#13a37c40,transparent 70%)}
+.hero .hat{position:absolute;inset:0;z-index:-1;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.5'/%3E%3C/svg%3E")}
+#phan{position:absolute;inset:0;z-index:-1;pointer-events:none}
+/* công thức phấn: KaTeX dựng sẵn (đúng chuẩn LaTeX), chữ viết tay; mỗi công thức một ô cố định hai bên lề → không chồng nhau */
+#phan .ct{position:absolute;width:17%;color:#e6fff4;font-size:19px;line-height:1.2;white-space:nowrap;text-shadow:0 0 16px #5fe0b566;animation:troiCT ease-in-out infinite alternate}
+#phan .ct.t{text-align:left;left:2.5%}#phan .ct.p{text-align:right;right:2.5%}
+@keyframes troiCT{from{transform:translate3d(0,7px,0) rotate(-1.5deg)}to{transform:translate3d(0,-7px,0) rotate(1.5deg)}}
+#phan .katex{font:inherit;font-size:1.05em}
+#phan .katex .mathnormal,#phan .katex .mathrm,#phan .katex .mord,#phan .katex .mbin,#phan .katex .mrel,#phan .katex .mopen,#phan .katex .mclose,#phan .katex .mop,#phan .katex .mpunct{font-family:'Segoe Print','Ink Free','Bradley Hand','Comic Sans MS',cursive!important;font-style:normal!important}
+#phan .katex .op-symbol.small-op{font-family:KaTeX_Size1!important}#phan .katex .op-symbol.large-op{font-family:KaTeX_Size2!important}
+#phan .katex .delimsizing.size1{font-family:KaTeX_Size1!important}#phan .katex .delimsizing.size2{font-family:KaTeX_Size2!important}
+#phan .katex .frac-line{border-color:#e6fff4}
+@media (max-width:1360px){#phan{display:none}}
+.dauHero{text-align:center;max-width:900px;margin:0 auto}
+.nhan{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:6px 16px 6px 6px;font-size:13.5px;font-weight:500;color:#cfeee2;background:#ffffff0d;box-shadow:0 0 0 1px #ffffff22 inset}
+.nhan b{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--mint),var(--x4));color:var(--den);border-radius:999px;padding:3px 10px;font-size:12px}
+.nhan b:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--den);animation:tho 1.6s infinite}
+@keyframes tho{50%{opacity:.25}}
+h1{font-size:clamp(40px,6.4vw,82px);line-height:1.02;letter-spacing:-2.5px;font-weight:700;margin:26px 0 22px}
+h1 .sang{background:linear-gradient(180deg,#fff 30%,#b9f3dd);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .bv{display:inline-block;font-weight:600;font-size:.62em;letter-spacing:-1px;vertical-align:.12em;padding:.08em .4em .12em;border-radius:.35em;color:var(--den);background:linear-gradient(135deg,var(--mint),#b9f3dd);box-shadow:0 10px 40px -8px #5fe0b599;transform:rotate(-2deg)}
+.slogan{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;font-size:clamp(22px,2.6vw,32px);font-weight:600;letter-spacing:-.5px;margin:-4px 0 22px}
+.slogan span{position:relative;color:#fff;opacity:.45;transition:opacity .5s,color .5s}
+.slogan span.on{opacity:1;color:var(--vang)}
+.slogan span:after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--mint),var(--vang));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.slogan span.on:after{transform:scaleX(1)}
+.slogan i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.mon{position:relative;display:inline-block;min-width:3.4ch;text-align:left;font-weight:700}
+.mon b{background:linear-gradient(100deg,var(--mint),var(--vang) 60%,var(--hong));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.mon i{display:inline-block;width:5px;height:.82em;margin-left:4px;vertical-align:-.06em;border-radius:3px;background:var(--mint);box-shadow:0 0 14px var(--mint);animation:nhay 1s steps(1) infinite}
+@keyframes nhay{50%{opacity:0}}
+.hero p.lo{font-size:clamp(17px,1.6vw,20px);color:#b6d9cc;max-width:680px;margin:0 auto 34px}
+.hero p.lo b{color:#fff;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chacChan{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:22px;font-size:14px;color:#8fbcac}
+.chacChan span{display:inline-flex;align-items:center;gap:7px}
+.chacChan span:before{content:'';width:16px;height:16px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2303201a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* cửa sổ K-Board thật */
+.sanKhau{position:relative;margin:64px auto 0;max-width:1120px;perspective:1800px}
+.sanKhau:before{content:'';position:absolute;left:8%;right:8%;top:12%;bottom:-6%;z-index:-1;background:radial-gradient(closest-side,#13a37caa,transparent);filter:blur(40px);animation:tho2 6s ease-in-out infinite}
+@keyframes tho2{50%{opacity:.6;transform:scale(1.04)}}
+.cuaSo{position:relative;border-radius:18px;overflow:hidden;background:#fff;transform-origin:50% 0;transform:rotateX(16deg) scale(.93);transition:transform .2s linear;box-shadow:0 0 0 1px #ffffff26,0 2px 0 #ffffff40 inset,0 60px 120px -30px #000d,0 0 80px -10px #13a37c66;will-change:transform}
+.cuaSo img{width:100%;height:auto;user-select:none}
+.cuaSo svg.lop{position:absolute;inset:0;width:100%;height:100%}
+.cuaSo:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffff26 50%,transparent 60%);transform:translateX(-100%);animation:loa 7s 2s infinite}
+@keyframes loa{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.canh{opacity:0;transition:opacity .6s}
+.canh.on{opacity:1}
+.vong{fill:none;stroke:var(--x4);stroke-width:5;opacity:0}
+.canh.on .vong{animation:vong 1.8s .4s ease-out 2}
+@keyframes vong{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(1.45)}}
+.vong{transform-box:fill-box;transform-origin:center}
+.theCau{opacity:0}
+.canh.on .theCau{animation:roiVao .9s .2s var(--nay) both}
+@keyframes roiVao{from{opacity:0;transform:translate(-40px,-30px) scale(.96)}to{opacity:1;transform:none}}
+.dungB{opacity:0}.canh.on .dungB{animation:hien .4s 1.3s forwards}
+@keyframes hien{to{opacity:1}}
+.viet{stroke-dasharray:1;stroke-dashoffset:1}
+.canh.on .viet{animation:ve 1.6s var(--tre,1.8s) forwards ease-in-out}
+@keyframes ve{to{stroke-dashoffset:0}}
+.loiGiai{transform-box:fill-box;transform-origin:left;transform:scaleX(0)}
+.canh.on .loiGiai{animation:mo 2.4s 3s forwards cubic-bezier(.4,.1,.6,.9)}
+@keyframes mo{to{transform:scaleX(1)}}
+.thongBao{opacity:0}
+.canh.on .thongBao{animation:bao 4.5s .6s both}
+@keyframes bao{0%{opacity:0;transform:translateY(20px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+.thongBao{transform-box:fill-box}
+.bbt{opacity:0}.canh.on .bbt{animation:hien .6s 2s forwards}
+.trucChay{stroke-dasharray:1;stroke-dashoffset:1}.canh.on .trucChay{animation:ve .8s forwards}
+.chuyenCanh{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
+.chuyenCanh button{position:relative;overflow:hidden;border:0;border-radius:14px;padding:12px 20px;background:#ffffff0f;box-shadow:0 0 0 1px #ffffff22 inset;color:#b6d9cc;font:600 14.5px 'Be Vietnam Pro',sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.chuyenCanh button:hover{background:#ffffff1a;color:#fff}
+.chuyenCanh button.on{color:#fff;background:#13a37c33;box-shadow:0 0 0 1px #5fe0b580 inset}
+.chuyenCanh button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--mint),var(--vang))}
+.chuyenCanh button.on i{animation:chay 6s linear forwards}
+@keyframes chay{to{width:100%}}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;background:#072f27e6;backdrop-filter:blur(12px);box-shadow:0 0 0 1px #ffffff26 inset,0 20px 40px -14px #000c;font-size:13px;color:#b6d9cc;animation:bay 6s ease-in-out infinite}
+.chip b{display:block;color:#fff;font-size:14.5px;line-height:1.3}
+.chip .o{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:linear-gradient(135deg,#5fe0b540,#13a37c20);box-shadow:0 0 0 1px #5fe0b555 inset}
+.chip.a{left:-54px;top:30%}.chip.b{right:-50px;top:16%;animation-delay:-2s}.chip.c{right:-30px;bottom:14%;animation-delay:-4s}
+@keyframes bay{50%{transform:translateY(-14px)}}
+.chanHero{height:120px;background:linear-gradient(180deg,transparent,#fff);margin-top:-60px;position:relative}
+
+/* ---------- dải số ---------- */
+.dai{padding:20px 0 30px}
+.so{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--vien);border-radius:24px;background:#fff;box-shadow:0 30px 60px -40px #0b5a4655}
+.so>div{padding:26px 28px;border-left:1px solid var(--vien)}.so>div:first-child{border-left:0}
+.so b{display:block;font-size:40px;font-weight:700;letter-spacing:-1.5px;line-height:1.05;background:linear-gradient(90deg,var(--x2),var(--x4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.so span{font-size:14px;color:var(--mo)}
+
+/* ---------- chung ---------- */
+section.p{position:relative;padding:110px 0}
+.tieu{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:2px;color:var(--x1);text-transform:uppercase}
+.tieu:before{content:'';width:8px;height:8px;border-radius:3px;background:var(--x4);box-shadow:0 0 0 4px #13a37c26;transform:rotate(45deg)}
+h2{font-size:clamp(30px,4vw,52px);line-height:1.08;letter-spacing:-1.6px;margin:14px 0 16px;font-weight:700}
+h2 em{font-style:normal;background:linear-gradient(95deg,var(--x1),var(--x4) 50%,var(--lam));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dan{color:#4a5d59;font-size:18px;max-width:640px;margin:0}
+.giua{text-align:center}.giua .dan{margin:0 auto}
+.xam{background:var(--nen)}
+.hd{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--t,0s)}
+.hd.ra{opacity:1;transform:none;filter:none}
+.chuTach .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);transition:opacity .6s var(--ease),transform .7s var(--nay);transition-delay:calc(var(--i)*45ms)}
+.chuTach.ra .w{opacity:1;transform:none}
+
+/* ---------- so sánh trước / sau ---------- */
+.soSanh{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
+.keo{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -40px #0b5a4688,0 0 0 1px var(--vien);user-select:none;touch-action:none;cursor:ew-resize;--p:50%;background:#fff}
+.keo .lop{position:absolute;inset:0;background-color:#fff;background-image:linear-gradient(#e6efec 1px,transparent 1px);background-size:100% 40px}
+.keo .lop svg{width:100%;height:100%}
+.keo .tay{clip-path:inset(0 calc(100% - var(--p)) 0 0);background-color:#fbfaf6}
+.keo .gach{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px #0b5a4630,0 0 20px #0003}
+.keo .num{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -6px #0b5a4688;color:var(--x1);font-weight:700;font-size:18px;transition:transform .3s var(--nay)}
+.keo:active .num{transform:scale(1.12)}
+.keo .nh1,.keo .nh2{position:absolute;top:18px;font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px}
+.keo .nh1{left:18px;background:#fff1e6;color:#b05a16}.keo .nh2{right:18px;background:#e3f6ee;color:var(--x1)}
+.diem3{display:grid;gap:16px;margin-top:34px}
+.diem3 div{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;transition:background .3s}
+.diem3 div:hover{background:var(--nen)}
+.diem3 .so2{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--x4),var(--x2));box-shadow:0 10px 20px -8px #0d8064aa}
+.diem3 h3{margin:0 0 2px;font-size:17.5px}
+.diem3 p{margin:0;color:var(--mo);font-size:15px}
+.diem3 s{color:#a8b5b2}.diem3 b.x{color:var(--x1)}
+
+/* ---------- bento tính năng ---------- */
+.noiBat{display:inline-flex;align-items:center;gap:16px;margin-top:30px;padding:14px 26px 14px 14px;border-radius:20px;background:#fff;border:1px solid #bfe6d6;box-shadow:0 24px 50px -30px #0b5a4688;font-size:17px;text-align:left;position:relative;overflow:hidden}
+.noiBat>span{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--mint2),#9fe8cc)}
+.noiBat b{color:var(--x2)}
+.noiBat em{font-style:normal;font-weight:700;background:linear-gradient(95deg,var(--x1),var(--lam));-webkit-background-clip:text;background-clip:text;color:transparent}
+.noiBat:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#5fe0b540 50%,transparent 65%);transform:translateX(-100%);animation:loa 6s 1s infinite}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:250px;gap:18px;margin-top:56px}
+.o6{position:relative;overflow:hidden;border-radius:26px;background:#fff;border:1px solid var(--vien);padding:28px;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s,border-color .5s}
+.o6:hover{transform:translateY(-6px);box-shadow:0 40px 70px -40px #0b5a4688;border-color:#bfe6d6}
+.o6:before{content:'';position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),#5fe0b526,transparent 50%);opacity:0;transition:opacity .4s;pointer-events:none}
+.o6:hover:before{opacity:1}
+.o6 h3{margin:0 0 6px;font-size:20px;letter-spacing:-.3px;position:relative}
+.o6 p{margin:0;color:var(--mo);font-size:15px;max-width:380px;position:relative}
+.o6 .hinh{position:absolute;right:0;bottom:0;pointer-events:none}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.r2{grid-row:span 2}
+.o6.toi{background:linear-gradient(160deg,var(--x2),var(--den));color:#fff;border:0}
+.o6.toi p{color:#a9d6c6}
+.o6.toi:before{background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),#5fe0b533,transparent 50%)}
+.net{stroke-dasharray:1;stroke-dashoffset:1}
+.ra .net{animation:ve 2.2s var(--d,.3s) forwards var(--ease)}
+.chamBut{display:flex;gap:10px;margin-top:auto;position:relative}
+.chamBut i{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 3px #ffffff22,0 8px 16px -6px #000a;transition:transform .4s var(--nay)}
+.chamBut i:hover{transform:translateY(-6px) scale(1.15)}
+.monTron{position:absolute;right:30px;bottom:30px;width:150px;height:150px;animation:quayTron 18s linear infinite}
+.monTron span{position:absolute;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:#fff;box-shadow:0 10px 24px -10px #0b5a4688;animation:quayTron 18s linear infinite reverse}
+@keyframes quayTron{to{transform:rotate(360deg)}}
+.kytu{position:absolute;right:26px;bottom:24px;font-family:'Cambria Math',Cambria,serif;font-size:34px;color:var(--x2)}
+.kytu .a,.kytu .b{position:absolute;right:0;bottom:0;white-space:nowrap;transition:opacity .6s,transform .6s var(--ease)}
+.kytu .a{font-family:Consolas,monospace;font-size:17px;color:var(--mo);background:#f1f6f4;border-radius:10px;padding:6px 10px}
+.kytu .b{opacity:0;transform:translateY(10px)}
+.kytu.doi .a{opacity:0;transform:translateY(-10px)}.kytu.doi .b{opacity:1;transform:none}
+.nhanDau{position:absolute;right:30px;top:0;display:flex;gap:10px}
+.nhanDau i{width:26px;height:0;border-radius:0 0 4px 4px;transition:height .8s var(--nay)}
+.ra .nhanDau i{height:var(--h)}
+.nhanDau i:after{content:'';display:block}
+.mayBay{position:absolute;right:40px;bottom:40px;font-size:40px;animation:bayDi 4s ease-in-out infinite}
+@keyframes bayDi{0%{transform:translate(-60px,30px) rotate(-10deg);opacity:0}30%,70%{opacity:1}100%{transform:translate(40px,-50px) rotate(10deg);opacity:0}}
+
+/* ---------- ngân hàng ---------- */
+.nh{position:relative;overflow:hidden;border-radius:36px;background:var(--den);color:#fff;padding:70px 64px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;isolation:isolate}
+.nh:before{content:'';position:absolute;z-index:-1;width:700px;height:700px;right:-240px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,#13a37c66,transparent);animation:tho2 8s ease-in-out infinite}
+.nh:after{content:'';position:absolute;z-index:-1;inset:0;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,#000,transparent 70%)}
+.nh h2{color:#fff}.nh .tieu{color:var(--vang)}.nh .tieu:before{background:var(--vang);box-shadow:0 0 0 4px #f5c84c33}
+.nh p{color:#a9d6c6;font-size:17px}
+.dem{font-size:clamp(56px,7vw,92px);font-weight:700;letter-spacing:-3px;line-height:1;margin:10px 0 6px;background:linear-gradient(180deg,#fff,var(--vang));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chay2{display:grid;gap:10px;margin-top:28px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.chay2 .h{display:flex;gap:10px;width:max-content;animation:chayNgang 40s linear infinite}
+.chay2 .h.n2{animation-direction:reverse;animation-duration:48s}
+.chay2 span{border-radius:999px;padding:8px 15px;font-size:13.5px;white-space:nowrap;background:#ffffff0f;box-shadow:0 0 0 1px #ffffff1f inset;color:#d4efe5}
+.chay2 b{color:var(--mint);margin-right:6px}
+@keyframes chayNgang{to{transform:translateX(-50%)}}
+.choCau{position:relative;height:420px;perspective:1200px}
+.cau{position:absolute;left:0;right:0;top:40px;margin:auto;width:min(100%,440px);background:#fff;color:var(--chu);border-radius:22px;padding:22px 24px;box-shadow:0 40px 70px -30px #000e;transition:transform .9s var(--ease),opacity .9s,filter .9s;border-left:6px solid var(--x4)}
+.cau .tg{display:inline-block;font-size:12px;font-weight:700;color:var(--x1);background:#e3f6ee;border-radius:8px;padding:2px 9px}
+.cau .nd{margin:10px 0 12px;font-size:15px}
+.cau .da{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:14px}
+.cau .da span{background:#f3f7f5;border-radius:10px;padding:6px 10px}
+.cau[data-v="0"]{transform:translateZ(0);z-index:3}
+.cau[data-v="1"]{transform:translate3d(30px,-40px,-90px) rotate(4deg);z-index:2;filter:brightness(.8)}
+.cau[data-v="2"]{transform:translate3d(60px,-80px,-180px) rotate(8deg);z-index:1;filter:brightness(.6)}
+.cau.bay{transform:translate3d(-120px,140px,60px) rotate(-14deg)!important;opacity:0}
+.nutChen{position:absolute;left:50%;bottom:6px;transform:translateX(-50%)}
+
+/* ---------- tải về ---------- */
+.tai{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:18px;margin-top:54px}
+.tai .o6{min-height:330px}
+.tai .o6 p{flex:1;margin:8px 0 18px}
+.tai .chon{background:linear-gradient(165deg,var(--x2),var(--den));color:#fff;border:0}
+.tai .chon p{color:#a9d6c6}
+.bieuTuong{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;margin-bottom:18px;background:#e9f5f0}
+.chon .bieuTuong{background:#ffffff17;box-shadow:0 0 0 1px #ffffff26 inset}
+.mini{font-size:13px;color:#8fbcac;margin-top:14px}
+.mini a{color:var(--mint);text-decoration:underline}
+.nhanK{position:absolute;top:22px;right:22px;font-size:12px;font-weight:700;color:var(--den);background:var(--vang);border-radius:999px;padding:3px 11px}
+
+/* ---------- bảng giá ---------- */
+.chonNguoi{position:relative;display:inline-flex;background:#e6f1ed;border-radius:16px;padding:5px;margin-top:34px}
+.chonNguoi button{position:relative;z-index:1;border:0;background:none;padding:11px 20px;border-radius:12px;font:600 14.5px 'Be Vietnam Pro',sans-serif;color:#4a5d59;cursor:pointer;transition:color .3s}
+.chonNguoi button.on{color:var(--x1)}
+.chonNguoi em{font-style:normal;font-size:11.5px;background:var(--vang);color:#3b2a00;border-radius:6px;padding:1px 6px;margin-left:6px}
+.chonNguoi .truot{position:absolute;top:5px;bottom:5px;border-radius:12px;background:#fff;box-shadow:0 6px 16px -6px #0b5a4655;transition:left .5s var(--nay),width .5s var(--nay)}
+.gia{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;align-items:stretch}
+.goi{position:relative;border-radius:26px;background:#fff;border:1px solid var(--vien);padding:30px 26px;transition:transform .5s var(--ease),box-shadow .5s}
+.goi:hover{transform:translateY(-6px);box-shadow:0 40px 70px -40px #0b5a4688}
+.goi h3{margin:0;font-size:17px;color:var(--mo);font-weight:600}
+.tien{font-size:40px;font-weight:700;letter-spacing:-1.5px;margin:12px 0 0;line-height:1.1}
+.tien small{font-size:15px;color:var(--mo);font-weight:500;letter-spacing:0}
+.tien.doi{animation:nay .5s var(--nay)}
+@keyframes nay{40%{transform:scale(1.12)}}
+.cu{font-size:14px;color:#a8b5b2;text-decoration:line-through;height:20px}
+.moi{font-size:14px;color:var(--mo);margin-top:4px}
+.goi ul{list-style:none;padding:20px 0 0;margin:20px 0 0;border-top:1px dashed var(--vien);font-size:14.5px}
+.goi li{display:flex;gap:10px;padding:5px 0}
+.goi li:before{content:'';flex:none;width:20px;height:20px;border-radius:50%;margin-top:2px;background:#dff5ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%230d8064' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.goi li.khong{color:#a8b5b2}.goi li.khong:before{background:#f0f3f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 8h6' stroke='%23a8b5b2' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.goi.noi{background:linear-gradient(165deg,var(--x2),var(--den));color:#fff;border:0;transform:scale(1.04);box-shadow:0 50px 80px -40px #03201aee}
+.goi.noi:hover{transform:scale(1.04) translateY(-6px)}
+.goi.noi h3{color:var(--mint)}.goi.noi .moi,.goi.noi .cu{color:#8fbcac}.goi.noi ul{border-color:#ffffff22}
+.goi.noi li:before{background-color:#ffffff1f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23f5c84c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.goi.noi:after{content:'';position:absolute;inset:-2px;border-radius:28px;padding:2px;background:conic-gradient(from var(--g,0deg),var(--vang),var(--mint),var(--hong),var(--tim),var(--vang));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:xoayVien 4s linear infinite;pointer-events:none}
+@property --g{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes xoayVien{to{--g:360deg}}
+.goi .nhanNoi{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--vang);color:#3b2a00;font-size:12px;font-weight:700;border-radius:999px;padding:4px 14px;white-space:nowrap;box-shadow:0 8px 20px -6px #f5c84caa}
+.ghiGia{margin-top:30px;text-align:center;color:var(--mo);font-size:14.5px}
+
+/* ---------- lời khen ---------- */
+.khen{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.khen .o6{min-height:240px}
+.khen .sao{color:var(--vang);letter-spacing:3px;font-size:18px}
+.khen p{font-size:16.5px!important;color:#3d5357!important;margin-top:12px!important}
+.khen .ai{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:18px;font-size:14px;font-weight:600}
+.khen .ai i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;background:linear-gradient(135deg,var(--mint),var(--x1))}
+.cho{outline:2px dashed #e6c25a;outline-offset:-6px}
+
+/* ---------- hỏi đáp ---------- */
+.hoi{max-width:840px;margin:50px auto 0}
+.muc{border-bottom:1px solid var(--vien)}
+.muc button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:16px;padding:24px 4px;font-weight:600;font-size:17.5px;cursor:pointer;transition:color .25s}
+.muc button:hover{color:var(--x1)}
+.muc button:after{content:'';flex:none;margin-left:auto;width:34px;height:34px;border-radius:12px;background:#eef6f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3v10M3 8h10' stroke='%230d8064' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .45s var(--nay),background-color .3s}
+.muc.mo button:after{transform:rotate(135deg);background-color:var(--mint2)}
+.muc .dap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.muc.mo .dap{grid-template-rows:1fr}
+.muc .dap>div{overflow:hidden}
+.muc .dap p{margin:0;padding:0 60px 24px 4px;color:#4a5d59;font-size:16px}
+
+/* ---------- cuối ---------- */
+.cuoi{position:relative;overflow:hidden;border-radius:40px;padding:96px 40px;text-align:center;background:var(--den);color:#fff;isolation:isolate}
+.cuoi:before{content:'';position:absolute;inset:-50%;z-index:-1;background:conic-gradient(from 0deg at 50% 50%,#13a37c55,transparent 25%,#8b7bff33,transparent 50%,#f5c84c33,transparent 75%,#13a37c55);animation:quayTron 20s linear infinite}
+.cuoi:after{content:'';position:absolute;inset:2px;z-index:-1;border-radius:38px;background:radial-gradient(70% 90% at 50% 0%,#0b5a46,var(--den) 70%)}
+.cuoi h2{color:#fff;max-width:760px;margin-left:auto;margin-right:auto}
+.cuoi p{color:#a9d6c6;font-size:18px;margin:0 0 34px}
+.cuoi .kh{position:absolute;font-family:'Cambria Math',serif;font-style:italic;color:#5fe0b5;opacity:.35;font-size:44px;animation:bay 6s ease-in-out infinite}
+.hoTro{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+footer{padding:50px 0 40px;font-size:14px;color:var(--mo)}
+footer .khung{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;border-top:1px solid var(--vien);padding-top:34px}
+footer .ten{color:var(--chu);font-size:18px}
+footer a:hover{color:var(--x1)}
+#lenDau{position:fixed;right:22px;bottom:22px;width:52px;height:52px;border-radius:16px;border:0;background:var(--den);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 14px 30px -10px #03201aaa;opacity:0;transform:translateY(20px) scale(.8);transition:all .4s var(--nay);z-index:40}
+#lenDau.hien{opacity:1;transform:none}
+#lenDau svg{position:absolute;inset:4px;width:44px;height:44px;transform:rotate(-90deg)}
+#lenDau rect{fill:none;stroke:var(--mint);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1}
+
+@media (max-width:1060px){.chip{display:none}.bt nav{display:none}.soSanh,.nh{grid-template-columns:1fr}.bento{grid-template-columns:repeat(2,1fr)}.c2,.c3,.c4{grid-column:span 2}.r2{grid-row:span 1}.tai,.gia{grid-template-columns:1fr 1fr}.goi.noi{transform:none}.khen{grid-template-columns:1fr}.so{grid-template-columns:1fr 1fr}.so>div:nth-child(3){border-left:0}.so>div:nth-child(n+3){border-top:1px solid var(--vien)}}
+@media (max-width:640px){.bento,.tai,.gia{grid-template-columns:1fr}.c2,.c3,.c4{grid-column:auto}.nh{padding:44px 24px}.cuoi{padding:64px 22px}.cuaSo{transform:none!important}.bt .n{display:none}.chonNguoi button{padding:9px 10px;font-size:13px}h1{letter-spacing:-1.2px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.hd,.chuTach .w{opacity:1;transform:none;filter:none}.net,.viet,.trucChay{stroke-dashoffset:0}.loiGiai{transform:none}.theCau,.dungB,.bbt{opacity:1}}
+</style>
+</head>
+<body>
+<div id="tienDo"></div>
+
+<header class="bt" id="bt"><div class="vao">
+  <a class="ten" href="#"><img src="gt/logo.png" alt="">K-Board</a>
+  <nav id="menu"><a href="#tinh-nang">Tính năng</a><a href="#ngan-hang">Ngân hàng đề</a><a href="#tai-ve">Tải về</a><a href="#bang-gia">Bảng giá</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+  <a class="n chinh nho" href="#tai-ve">Dùng thử miễn phí</a>
+</div></header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hat"></div><div id="phan"><div class="ct t" style="top:118px;opacity:0.20;animation-duration:5s;animation-delay:-0s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.476em;vertical-align:-0.9119em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.564em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9119em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div><div class="ct p" style="top:118px;opacity:0.20;animation-duration:6s;animation-delay:-1s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9552em;vertical-align:-0.0833em;"></span><span class="mop"><span class="mop">sin</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8719em;"><span style="top:-3.1208em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mop"><span class="mop">cos</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></div><div class="ct t" style="top:210px;opacity:0.25;animation-duration:7s;animation-delay:-2s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Δ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mord mathnormal">a</span><span class="mord mathnormal">c</span></span></span></span></div><div class="ct p" style="top:210px;opacity:0.25;animation-duration:8s;animation-delay:-3s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1418em;vertical-align:-0.25em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8918em;"><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span></div><div class="ct t" style="top:302px;opacity:0.30;animation-duration:5s;animation-delay:-4s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0573em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0573em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0573em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span></span></span></span></div><div class="ct p" style="top:302px;opacity:0.30;animation-duration:6s;animation-delay:-0s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0961em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathrm">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)!</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mclose">!</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div><div class="ct t" style="top:394px;opacity:0.20;animation-duration:7s;animation-delay:-1s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span></div><div class="ct p" style="top:394px;opacity:0.20;animation-duration:8s;animation-delay:-2s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></div><div class="ct t" style="top:486px;opacity:0.25;animation-duration:5s;animation-delay:-3s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.4543em;vertical-align:-0.95em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.4em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mrel mtight">→</span><span class="mord mtight">+</span><span class="mord mtight">∞</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">lim</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7583em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.5043em;"><span style="top:-3.9029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span></div><div class="ct p" style="top:486px;opacity:0.25;animation-duration:6s;animation-delay:-4s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">2</span><span class="mord mathnormal">b</span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span></span></span></span></div><div class="ct t" style="top:578px;opacity:0.30;animation-duration:7s;animation-delay:-0s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord mathnormal">d</span></span></span></span></div><div class="ct p" style="top:578px;opacity:0.30;animation-duration:8s;animation-delay:-1s"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2897em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6037em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal">a</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">±</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9267em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">Δ</span></span></span><span style="top:-2.8867em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1133em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div></div>
+  <div class="khung">
+    <div class="dauHero">
+      <span class="nhan hd"><b>MỚI</b>Bản Windows đã lên Microsoft Store</span>
+      <h1 class="hd" style="--t:.1s"><span class="sang">K-Board</span> <span class="bv">Bảng viết</span></h1>
+      <div class="slogan hd" style="--t:.2s"><span>Viết mượt tay</span><i></i><span>Vẽ chuẩn nét</span><i></i><span>Dạy thông minh</span></div>
+      <p class="lo hd" style="--t:.28s">Bảng dạy học cho thầy cô môn <span class="mon"><b id="mon">Toán</b><i></i></span><br>Viết tay như phấn, hình 3D và đồ thị tự vẽ, đề có sẵn trong tay.</p>
+      <div class="cta hd" style="--t:.3s">
+        <a class="n chinh" href="https://apps.microsoft.com/detail/9P5Z2DP0W945"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10 4.5v7H3zm0 13 7 1v-7H3zm8 1.2 10 1.3v-8.5H11zM11 4.3 21 3v8.5H11z"/></svg>Tải từ Microsoft Store</a>
+        <a class="n kinh" href="bang.html"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Dùng ngay trên trình duyệt</a>
+      </div>
+      <div class="chacChan hd" style="--t:.4s"><span>7 ngày đủ tính năng</span><span>Không cần thẻ</span><span>Không quảng cáo</span></div>
+    </div>
+
+    <div class="sanKhau hd" style="--t:.35s">
+      <div class="chip a"><span class="o">📚</span><div><b>Chèn đề tự động</b>ngân hàng · Word · TeX</div></div>
+      <div class="chip b"><span class="o">🔺</span><div><b>Hình 3D</b>kéo là hình xoay</div></div>
+      <div class="chip c"><span class="o">🖊️</span><div><b>5 bút ghim sẵn</b>đổi màu không cần mở menu</div></div>
+      <div class="cuaSo" id="cuaSo">
+        <img src="gt/kboard-giaodien.png" alt="Giao diện K-Board trên Windows" width="2000" height="1100">
+        <svg class="lop" viewBox="0 0 2000 1100" aria-hidden="true">
+          <defs>
+            <filter id="bong" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0b5a46" flood-opacity=".22"/></filter>
+          </defs>
+
+          <!-- CẢNH 1: chèn câu hỏi ngân hàng -->
+          <g class="canh on" data-c="0">
+            <clipPath id="kepLG"><rect class="loiGiai" x="140" y="550" width="1240" height="120"/></clipPath>
+            <circle class="vong" cx="1953" cy="227" r="44"/>
+            <g class="theCau" filter="url(#bong)">
+              <rect x="120" y="165" width="1280" height="330" rx="26" fill="#fff"/>
+              <rect x="120" y="165" width="10" height="330" rx="5" fill="#13a37c"/>
+              <rect x="166" y="196" width="420" height="44" rx="12" fill="#e3f6ee"/>
+              <text x="186" y="227" font-size="25" font-weight="700" fill="#0d8064" font-family="Be Vietnam Pro,sans-serif">Lớp 12 · Mặt cầu · Trắc nghiệm</text>
+              <text x="166" y="295" font-size="33" fill="#10221f" font-family="Be Vietnam Pro,sans-serif">Câu 1. Mặt cầu (S) tâm I(1; −2; 3), bán kính R = 3 có phương trình là</text>
+              <g font-size="30" fill="#10221f" font-family="Cambria Math,Cambria,Georgia,serif" font-style="italic">
+                <rect x="166" y="330" width="590" height="60" rx="14" fill="#f3f7f5"/><text x="190" y="370">A. (x+1)² + (y−2)² + (z+3)² = 9</text>
+                <rect x="780" y="330" width="590" height="60" rx="14" fill="#f3f7f5"/><text x="804" y="370">B. (x−1)² + (y+2)² + (z−3)² = 9</text>
+                <rect x="166" y="404" width="590" height="60" rx="14" fill="#f3f7f5"/><text x="190" y="444">C. (x−1)² + (y+2)² + (z−3)² = 3</text>
+                <rect x="780" y="404" width="590" height="60" rx="14" fill="#f3f7f5"/><text x="804" y="444">D. (x+1)² + (y−2)² + (z+3)² = 3</text>
+              </g>
+            </g>
+            <g fill="none" stroke="#e0322f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path class="viet" pathLength="1" style="--tre:1.4s" d="M776 322 C 760 362, 790 402, 1080 400 C 1390 398, 1400 330, 1180 322 C 1000 316, 820 318, 790 340"/>
+              <path class="viet" pathLength="1" style="--tre:2.6s" d="M1395 345 l18 22 l38 -52"/>
+            </g>
+            <g clip-path="url(#kepLG)" font-family="Cambria Math,Cambria,Georgia,serif" font-style="italic" fill="#e0322f">
+              <text x="150" y="595" font-size="40" style="--tre:3s">Tâm I(1; −2; 3), R = 3  ⇒  (x − 1)² + (y + 2)² + (z − 3)² = 9</text>
+              <text x="150" y="645" font-size="40" fill="#2a5bd7">⇒ Chọn B.</text>
+            </g>
+            <g class="thongBao"><rect x="780" y="1010" width="440" height="58" rx="16" fill="#fff" filter="url(#bong)"/><text x="1000" y="1047" text-anchor="middle" font-size="24" fill="#10221f" font-family="Be Vietnam Pro,sans-serif">Đã chèn 1 câu từ ngân hàng KMath</text></g>
+          </g>
+
+          <!-- CẢNH 2: hình chóp 3D -->
+          <g class="canh" data-c="1">
+            <circle class="vong" cx="1690" cy="65" r="40"/>
+            <g id="chop"></g>
+            <g filter="url(#bong)"><rect x="1300" y="150" width="520" height="150" rx="22" fill="#fff"/></g>
+            <text x="1330" y="200" font-size="24" fill="#5b6e6a" font-family="Be Vietnam Pro,sans-serif">SA ⊥ (ABCD), ABCD là hình vuông</text>
+            <text x="1330" y="262" font-size="34" fill="#0d8064" font-weight="700" font-family="Be Vietnam Pro,sans-serif">(SC, đáy) = <tspan id="goc">27,1°</tspan></text>
+            <g class="thongBao"><rect x="770" y="1010" width="460" height="58" rx="16" fill="#fff" filter="url(#bong)"/><text x="1000" y="1047" text-anchor="middle" font-size="24" fill="#10221f" font-family="Be Vietnam Pro,sans-serif">Hình chóp S.ABCD · kéo để xoay</text></g>
+          </g>
+
+          <!-- CẢNH 3: đồ thị + BBT -->
+          <g class="canh" data-c="2">
+            <circle class="vong" cx="1426" cy="65" r="40"/>
+            <g stroke="#7d8f8b" stroke-width="3" fill="none" stroke-linecap="round">
+              <path class="trucChay" pathLength="1" d="M300 760 H 960 l-16 -9 m16 9 l-16 9"/>
+              <path class="trucChay" pathLength="1" d="M520 1000 V 220 l-9 16 m9 -16 l9 16"/>
+            </g>
+            <g stroke="#7d8f8b" stroke-width="2" stroke-dasharray="8 8"><line x1="610" y1="760" x2="610" y2="850"/><line x1="520" y1="850" x2="610" y2="850"/></g>
+            <path class="viet" pathLength="1" style="--tre:.5s" d="M395 310 Q 610 1390 825 310" fill="none" stroke="#0d8064" stroke-width="7" stroke-linecap="round"/>
+            <g class="bbt" font-family="Cambria Math,Cambria,Georgia,serif" font-style="italic" font-size="30" fill="#10221f">
+              <circle cx="610" cy="850" r="9" fill="#ff7a3d"/><text x="625" y="895">(1; −1)</text>
+              <text x="840" y="330" fill="#0d8064" font-size="38">y = x² − 2x</text>
+              <text x="935" y="795">x</text><text x="535" y="245">y</text>
+            </g>
+            <g class="bbt" style="animation-delay:2.4s">
+              <g filter="url(#bong)"><rect x="1100" y="420" width="720" height="380" rx="24" fill="#fff"/></g>
+              <g stroke="#10221f" stroke-width="2.5"><line x1="1100" y1="500" x2="1820" y2="500"/><line x1="1100" y1="580" x2="1820" y2="580"/><line x1="1210" y1="420" x2="1210" y2="800"/></g>
+              <g font-family="Cambria Math,Cambria,Georgia,serif" font-style="italic" font-size="32" fill="#10221f" text-anchor="middle">
+                <text x="1155" y="472">x</text><text x="1155" y="552">y′</text><text x="1155" y="700">y</text>
+                <text x="1265" y="472">−∞</text><text x="1515" y="472">1</text><text x="1770" y="472">+∞</text>
+                <text x="1390" y="552">−</text><text x="1515" y="552">0</text><text x="1640" y="552">+</text>
+                <text x="1265" y="625">+∞</text><text x="1770" y="625">+∞</text><text x="1515" y="780">−1</text>
+              </g>
+              <g stroke="#0d8064" stroke-width="3.5" fill="none" stroke-linecap="round"><path class="viet" pathLength="1" style="--tre:2.8s" d="M1300 620 L 1480 745 m -22 2 l 22 -2 l -6 -20"/><path class="viet" pathLength="1" style="--tre:3.2s" d="M1550 745 L 1730 620 m -20 -4 l 20 4 l -10 18"/></g>
+            </g>
+            <g class="thongBao"><rect x="740" y="1010" width="520" height="58" rx="16" fill="#fff" filter="url(#bong)"/><text x="1000" y="1047" text-anchor="middle" font-size="24" fill="#10221f" font-family="Be Vietnam Pro,sans-serif">Đã vẽ đồ thị và bảng biến thiên</text></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="chuyenCanh hd" id="chuyenCanh"><button class="on" data-c="0">📚 Chèn đề từ ngân hàng<i></i></button><button data-c="1">🔺 Hình chóp 3D<i></i></button><button data-c="2">📈 Đồ thị & BBT<i></i></button></div>
+  </div>
+  <div class="chanHero"></div>
+</section>
+
+<div class="dai"><div class="khung"><div class="so hd">
+  <div><b data-dem="28000" data-sau="+">0</b><span>câu hỏi KMath phân loại sẵn</span></div>
+  <div><b data-dem="5" data-sau=" môn">0</b><span>Toán · Lý · Hoá · Sinh · Anh</span></div>
+  <div><b data-dem="7" data-sau=" ngày">0</b><span>dùng thử đủ tính năng</span></div>
+  <div><b data-dem="0" data-sau="">0</b><span>quảng cáo · bài lưu ngay trên máy</span></div>
+</div></div></div>
+
+<!-- ================= TRƯỚC / SAU ================= -->
+<section class="p"><div class="khung soSanh">
+  <div>
+    <div class="tieu hd">Giải đúng chỗ khó của tiết dạy</div>
+    <h2 class="chuTach hd">Ba việc tốn thời gian nhất, giờ chỉ vài giây</h2>
+    <p class="dan hd">Kéo thanh giữa hình để thấy khác biệt giữa vẽ tay trên bảng điện tử và dựng hình bằng K-Board.</p>
+    <div class="diem3">
+      <div class="hd"><span class="so2">1</span><div><h3>Chèn đề từ ngân hàng, file Word, TeX</h3><p><s>Gõ lại đề 10 phút</s> → <b class="x">3 giây</b>, tách câu hỏi tự động, kèm hình, ẩn / hiện đáp án.</p></div></div>
+      <div class="hd" style="--t:.1s"><span class="so2">2</span><div><h3>Vẽ hình không gian</h3><p><s>Vẽ tay 5 phút, méo</s> → <b class="x">5 giây</b>, nét khuất tự đứt, xoay 3D.</p></div></div>
+      <div class="hd" style="--t:.2s"><span class="so2">3</span><div><h3>Chữ tay thành chữ đẹp</h3><p><s>Chữ khó đọc</s> → <b class="x">1 chạm</b>, giữ được bản viết tay gốc.</p></div></div>
+    </div>
+  </div>
+  <div class="keo hd" id="keo">
+    <div class="lop"><svg viewBox="0 0 400 300">
+      <g fill="none" stroke="#0b5a46" stroke-width="2.4" stroke-linecap="round"><path d="M90 230 L250 230 L320 180"/><path d="M90 230 L160 180 L320 180" stroke-dasharray="7 6" opacity=".5"/><path d="M160 60 L90 230 M160 60 L250 230 M160 60 L320 180"/><path d="M160 60 L160 180" stroke-dasharray="7 6" opacity=".5"/></g>
+      <path d="M160 60 L160 180" stroke="#e0322f" stroke-width="2.4"/><path d="M160 168 h12 v12" fill="none" stroke="#e0322f" stroke-width="1.6"/>
+      <g font-family="Be Vietnam Pro,sans-serif" font-size="15" font-weight="600" fill="#10221f"><text x="154" y="50">S</text><text x="72" y="245">A</text><text x="250" y="248">B</text><text x="326" y="182">C</text><text x="142" y="178">D</text></g>
+      <text x="200" y="285" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="13" fill="#0d8064" font-weight="600">K-Board · 5 giây</text></svg></div>
+    <div class="lop tay"><svg viewBox="0 0 400 300">
+      <g fill="none" stroke="#3a3a3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M88 228 C 130 236, 200 226, 252 233 C 270 222, 300 196, 318 177"/><path d="M91 231 C 110 214, 140 190, 163 178 C 210 183, 270 175, 321 181"/>
+        <path d="M157 63 C 140 110, 115 175, 89 226 M158 58 C 190 120, 225 180, 249 231 M162 62 C 220 100, 280 150, 316 183"/><path d="M160 64 C 157 110, 163 150, 159 176"/>
+        <path d="M150 52 l4 -10 l5 10 M66 244 l6 -12 l5 12 M247 250 q8 -12 0 -10 M330 186 q-10 -8 -6 6"/></g>
+      <text x="200" y="285" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="13" fill="#b05a16" font-weight="600">Vẽ tay · 5 phút</text></svg></div>
+    <span class="nh1">Vẽ tay</span><span class="nh2">K-Board</span>
+    <div class="gach"><span class="num">⇆</span></div>
+  </div>
+</div></section>
+
+<!-- ================= TÍNH NĂNG ================= -->
+<section id="tinh-nang" class="p xam"><div class="khung">
+  <div class="giua"><div class="tieu hd">Tính năng</div>
+  <h2 class="chuTach hd">Mọi thứ một tiết học cần, trên một tấm bảng</h2>
+  <p class="dan hd">Đủ công cụ ở mọi gói. Giao diện gọn kiểu máy tính bảng, rõ trên máy chiếu và màn hình cảm ứng.</p>
+  <div class="noiBat hd"><span>📚</span><div>Chèn đề từ ngân hàng <b>28.000+ câu KMath</b>, chèn file <b>Word</b>, <b>TeX</b> — <em>tách câu hỏi tự động</em>.</div></div></div>
+  <div class="bento">
+    <div class="o6 toi c3 r2 hd">
+      <h3>Bút như phấn thật</h3><p>Năm cây bút ghim sẵn bên phải: bút lực, dạ quang, nét đứt, laser chỉ bài. Giữ bút để nắn thành tròn, tam giác, mũi tên.</p>
+      <svg class="hinh" viewBox="0 0 520 320" width="100%" style="height:62%">
+        <path class="net" pathLength="1" d="M30 250 C 90 120, 150 110, 190 200 S 290 300, 330 170 S 420 60, 490 120" fill="none" stroke="#5fe0b5" stroke-width="9" stroke-linecap="round"/>
+        <path class="net" pathLength="1" style="--d:1.2s" d="M60 290 C 160 270, 320 285, 470 262" fill="none" stroke="#f5c84c" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+        <circle class="net" pathLength="1" style="--d:.8s" cx="250" cy="110" r="50" fill="none" stroke="#ff7aa2" stroke-width="6"/>
+      </svg>
+      <div class="chamBut"><i style="background:#1e2a2a"></i><i style="background:#e0322f"></i><i style="background:#2a5bd7"></i><i style="background:#f5d33a"></i><i style="background:#f06f8f"></i></div>
+    </div>
+    <div class="o6 c3 hd" style="--t:.05s"><h3>Đồ thị & bảng biến thiên</h3><p>Gõ hàm là có đồ thị; BBT tự sinh, sửa từng ô.</p>
+      <svg class="hinh" viewBox="0 0 300 160" width="58%"><path d="M20 140 H 290 M150 150 V 10" stroke="#c9d9d3" stroke-width="2"/><path class="net" pathLength="1" d="M20 130 C 70 -20, 110 -20, 150 75 S 230 170, 285 20" fill="none" stroke="#0d8064" stroke-width="5" stroke-linecap="round"/></svg></div>
+    <div class="o6 c3 hd" style="--t:.1s"><h3>Dựng hình động</h3><p>Vuông góc, trung trực, đo góc — kéo đỉnh là hình đổi theo.</p>
+      <svg class="hinh" viewBox="0 0 300 170" width="55%"><g fill="none" stroke-linecap="round"><path class="net" pathLength="1" d="M40 150 L 260 150 L 120 30 Z" stroke="#0b5a46" stroke-width="4"/><path class="net" pathLength="1" style="--d:1s" d="M120 30 L 120 150" stroke="#e0322f" stroke-width="3.5" stroke-dasharray="1"/><path d="M120 136 h14 v14" stroke="#e0322f" stroke-width="2.5"/></g></svg></div>
+    <div class="o6 c2 hd"><h3>Công thức</h3><p>Bàn phím Toán, bảng công thức 10–11–12.</p><div class="kytu" id="kytu"><span class="a">\int_0^1 x^2\,dx</span><span class="b">∫₀¹ x² dx = ⅓</span></div></div>
+    <div class="o6 c2 hd" style="--t:.05s"><h3>Lý · Hoá · Sinh · Anh</h3><p>Mạch điện, cân PTHH, lai Punnett, 12 thì.</p>
+      <div class="monTron"><span style="left:52px;top:-10px">⚛️</span><span style="left:114px;top:52px">🧪</span><span style="left:52px;top:114px">🧬</span><span style="left:-10px;top:52px">🔤</span></div></div>
+    <div class="o6 c2 hd" style="--t:.1s"><h3>Dấu trang</h3><p>Gắn nhãn cho từng trang, bấm là nhảy tới.</p>
+      <div class="nhanDau"><i style="--h:90px;background:#ff7aa2"></i><i style="--h:120px;background:#f5c84c;transition-delay:.15s"></i><i style="--h:70px;background:#5fe0b5;transition-delay:.3s"></i><i style="--h:105px;background:#8b7bff;transition-delay:.45s"></i></div></div>
+    <div class="o6 c4 hd"><h3>Chèn file Word, TeX — tách câu hỏi tự động</h3><p>Thả đề Word hoặc TeX vào là K-Board tự tách từng câu, giữ nguyên công thức và hình. Đề PDF cắt từng câu, viết thẳng lên đề.</p>
+      <svg class="hinh" viewBox="0 0 360 170" width="46%"><rect x="40" y="20" width="130" height="160" rx="10" fill="#fff" stroke="#d5e3de" stroke-width="2"/><g stroke="#c9d9d3" stroke-width="6" stroke-linecap="round"><path d="M62 50h80M62 72h60M62 104h86M62 126h50"/></g><path class="net" pathLength="1" d="M30 90 H 185" stroke="#e0322f" stroke-width="3" stroke-dasharray="1" fill="none"/><text x="190" y="98" font-size="26">✂️</text><rect x="230" y="40" width="110" height="70" rx="10" fill="#e3f6ee" stroke="#13a37c" stroke-width="2"/><g stroke="#13a37c" stroke-width="5" stroke-linecap="round"><path d="M248 64h60M248 84h40"/></g></svg></div>
+    <div class="o6 c2 hd" style="--t:.05s"><h3>Xuất & chia sẻ</h3><p>PDF / ảnh nét cao gửi qua Zalo.</p><span class="mayBay">✈️</span></div>
+  </div>
+</div></section>
+
+<!-- ================= NGÂN HÀNG ================= -->
+<section id="ngan-hang" class="p"><div class="khung"><div class="nh hd">
+  <div>
+    <div class="tieu">Chỉ có ở K-Board</div>
+    <h2>Ngân hàng câu hỏi KMath, ngay trong bảng</h2>
+    <div class="dem"><span data-dem="28000">0</span>+</div>
+    <p>câu hỏi đã chuẩn hoá, phân loại theo lớp, chương, bài, dạng. Không phải soạn lại đề để giảng — mở cột Đề, chọn câu, chèn lên bảng. KMath thêm câu mới là K-Board tự cập nhật.</p>
+    <div class="chay2">
+      <div class="h"><span><b>12</b>Mặt cầu · Oxyz</span><span><b>11</b>Hình chóp · góc</span><span><b>10</b>Mệnh đề · tập hợp</span><span><b>12</b>Tích phân</span><span><b>11</b>Dãy số</span><span><b>10</b>Hàm số bậc hai</span><span><b>12</b>Mặt cầu · Oxyz</span><span><b>11</b>Hình chóp · góc</span><span><b>10</b>Mệnh đề · tập hợp</span><span><b>12</b>Tích phân</span><span><b>11</b>Dãy số</span><span><b>10</b>Hàm số bậc hai</span></div>
+      <div class="h n2"><span><b>TN</b>Trắc nghiệm</span><span><b>Đ/S</b>Đúng sai</span><span><b>TLN</b>Trả lời ngắn</span><span><b>TL</b>Tự luận</span><span><b>🖼</b>Kèm hình vẽ</span><span><b>💡</b>Kèm lời giải</span><span><b>TN</b>Trắc nghiệm</span><span><b>Đ/S</b>Đúng sai</span><span><b>TLN</b>Trả lời ngắn</span><span><b>TL</b>Tự luận</span><span><b>🖼</b>Kèm hình vẽ</span><span><b>💡</b>Kèm lời giải</span></div>
+    </div>
+  </div>
+  <div class="choCau" id="choCau">
+    <div class="cau" data-v="0"><span class="tg">Lớp 12 · Tích phân · Đúng sai</span><div class="nd">Cho hàm số f(x) = 3x² − 2x. Xét tính đúng sai của các mệnh đề về ∫₀² f(x) dx.</div><div class="da"><span>a) = 4 · Đúng</span><span>b) &gt; 5 · Sai</span><span>c) F(x) = x³ − x²</span><span>d) …</span></div></div>
+    <div class="cau" data-v="1"><span class="tg">Lớp 11 · Hình chóp · Trả lời ngắn</span><div class="nd">Cho hình chóp S.ABCD đáy vuông cạnh a, SA ⊥ (ABCD), SA = a√2. Tính góc giữa SC và đáy.</div><div class="da"><span>Đáp số: 45°</span><span>Kèm hình vẽ</span></div></div>
+    <div class="cau" data-v="2"><span class="tg">Lớp 10 · Hàm số bậc hai · Trắc nghiệm</span><div class="nd">Đỉnh của parabol y = x² − 2x là điểm nào?</div><div class="da"><span>A. (1; −1)</span><span>B. (−1; 3)</span><span>C. (2; 0)</span><span>D. (0; 0)</span></div></div>
+    <span class="n chinh nho nutChen">＋ Chèn lên bảng</span>
+  </div>
+</div></div></section>
+
+<!-- ================= TẢI VỀ ================= -->
+<section id="tai-ve" class="p xam"><div class="khung">
+  <div class="giua"><div class="tieu hd">Tải về</div>
+  <h2 class="chuTach hd">Chọn thiết bị, dùng thử 7 ngày</h2>
+  <p class="dan hd">Một tài khoản Gmail, bài giảng luôn nằm trên máy của thầy cô.</p></div>
+  <div class="tai">
+    <div class="o6 chon hd"><span class="nhanK">Khuyên dùng</span><div class="bieuTuong">⊞</div><h3>Windows 10 · 11</h3><p>Cài từ Microsoft Store: tự cập nhật, có lối tắt ngoài màn hình, viết mượt với bút cảm ứng.</p>
+      <a class="n chinh" href="https://apps.microsoft.com/detail/9P5Z2DP0W945">Tải từ Microsoft Store</a>
+      <div class="mini">Máy không vào được Store? <a href="https://zalo.me/0364251924">Nhắn Zalo</a> để nhận bộ cài .exe.</div></div>
+    <div class="o6 hd" style="--t:.08s"><div class="bieuTuong">🌐</div><h3>Trình duyệt</h3><p>Không cần cài: máy trường, Chromebook, bảng tương tác, máy mượn.</p><a class="n vien" href="bang.html">Mở K-Board</a></div>
+    <div class="o6 hd" style="--t:.16s"><div class="bieuTuong">📱</div><h3>iPad</h3><p>Viết bằng Apple Pencil. Tạm dùng bản trình duyệt trên Safari.</p><span class="n sap">Sắp có · App Store</span></div>
+    <div class="o6 hd" style="--t:.24s"><div class="bieuTuong">🤖</div><h3>Android</h3><p>Máy tính bảng, bảng tương tác. Tạm dùng bản trình duyệt trên Chrome.</p><span class="n sap">Sắp có · Google Play</span></div>
+  </div>
+</div></section>
+
+<!-- ================= BẢNG GIÁ ================= -->
+<section id="bang-gia" class="p"><div class="khung">
+  <div class="giua"><div class="tieu hd">Bảng giá · bản Windows</div>
+  <h2 class="chuTach hd">Chọn gói vừa với thầy cô</h2>
+  <p class="dan hd">Mọi gói đủ công cụ 5 môn. Mua ngay trong app sau khi dùng thử, chuyển khoản bằng mã VietQR.</p>
+  <div class="chonNguoi hd" id="chonNguoi"><span class="truot"></span><button class="on" data-h="1">1 người</button><button data-h=".8">Nhóm 2<em>−20%</em></button><button data-h=".75">Nhóm 3+<em>−25%</em></button></div></div>
+  <div class="gia">
+    <div class="goi hd"><h3>Tháng</h3><div class="tien" data-gia="35000" data-ky="/tháng"></div><div class="cu"></div><div class="moi">linh hoạt, huỷ lúc nào cũng được</div><ul><li>Đủ công cụ 5 môn</li><li class="khong">Ngân hàng câu hỏi KMath</li></ul></div>
+    <div class="goi hd" style="--t:.08s"><h3>1 năm</h3><div class="tien" data-gia="149000" data-ky="/năm"></div><div class="cu"></div><div class="moi" data-thang="12"></div><ul><li>Đủ công cụ 5 môn</li><li>Ngân hàng câu hỏi KMath</li></ul></div>
+    <div class="goi noi hd" style="--t:.16s"><span class="nhanNoi">⭐ Đáng mua nhất</span><h3>3 năm</h3><div class="tien" data-gia="299000" data-ky=""></div><div class="cu"></div><div class="moi" data-thang="36"></div><ul><li>Đủ công cụ 5 môn</li><li>Ngân hàng câu hỏi KMath</li><li>Cập nhật tính năng mới</li></ul></div>
+    <div class="goi hd" style="--t:.24s"><h3>Vĩnh viễn</h3><div class="tien" data-gia="399000" data-ky=""></div><div class="cu"></div><div class="moi">trả một lần, dùng mãi</div><ul><li>Đủ công cụ 5 môn</li><li>Ngân hàng câu hỏi KMath</li><li>Cập nhật tính năng mới</li></ul></div>
+  </div>
+  <div class="ghiGia hd">Giá cho mỗi giáo viên · mua nhóm: điền Gmail cả nhóm, chuyển khoản tổng một lần</div>
+</div></section>
+
+<!-- ================= HỎI ĐÁP ================= -->
+<section id="hoi-dap" class="p xam"><div class="khung">
+  <div class="giua"><div class="tieu hd">Hỏi đáp</div><h2 class="chuTach hd">Thầy cô thường hỏi</h2></div>
+  <div class="hoi" id="hoi">
+    <div class="muc hd"><button>Dùng thử có mất phí, có cần thẻ ngân hàng không?</button><div class="dap"><div><p>Không. Đăng nhập Gmail là dùng thử 7 ngày đủ công cụ (riêng nạp đề từ ngân hàng KMath dành cho gói 1 năm trở lên). Hết hạn, bài giảng vẫn còn nguyên trên máy.</p></div></div></div>
+    <div class="muc hd"><button>Không có mạng thì dùng được không?</button><div class="dap"><div><p>Được. Bài giảng lưu ngay trên máy; chỉ cần mạng khi đăng nhập, kích hoạt và tải đề từ ngân hàng.</p></div></div></div>
+    <div class="muc hd"><button>Một gói dùng được mấy máy?</button><div class="dap"><div><p>Gói Windows dùng cho 1 máy tính. Đổi máy, nhắn Zalo để chuyển. Cần cho nhiều thầy cô, chọn mua theo nhóm để được giảm 20–25%.</p></div></div></div>
+    <div class="muc hd"><button>Gói tháng khác gói năm thế nào?</button><div class="dap"><div><p>Đủ công cụ như nhau; gói tháng không có ngân hàng câu hỏi KMath.</p></div></div></div>
+    <div class="muc hd"><button>Máy trường không cho cài phần mềm?</button><div class="dap"><div><p>Mở bản trình duyệt — không cần cài, đăng nhập Gmail là dùng gói của mình.</p></div></div></div>
+    <div class="muc hd"><button>Windows nhắc "đã bảo vệ máy tính" khi cài .exe?</button><div class="dap"><div><p>Bộ cài .exe chưa có chữ kí số nên Windows nhắc. Nên cài từ Microsoft Store; nếu dùng .exe: bấm <i>Thông tin thêm → Vẫn chạy</i>.</p></div></div></div>
+  </div>
+</div></section>
+
+<!-- ================= CUỐI ================= -->
+<section class="p" style="padding-top:0"><div class="khung"><div class="cuoi hd">
+  <span class="kh" style="left:7%;top:18%">∫</span><span class="kh" style="right:9%;top:22%;animation-delay:-2s">π</span><span class="kh" style="left:13%;bottom:16%;animation-delay:-1s">Δ</span><span class="kh" style="right:15%;bottom:18%;animation-delay:-3s">√</span>
+  <h2 class="chuTach">Tiết dạy tới, mở K-Board là dạy</h2>
+  <p>7 ngày đủ tính năng · không cần thẻ · bài giảng luôn là của thầy cô</p>
+  <div class="cta">
+    <a class="n chinh" href="https://apps.microsoft.com/detail/9P5Z2DP0W945">Tải từ Microsoft Store</a>
+    <a class="n kinh" href="bang.html">Dùng trên trình duyệt</a>
+  </div>
+  <div class="hoTro">
+    <a class="n kinh nho" href="https://zalo.me/0364251924">💬 Zalo hỗ trợ 0364 251 924</a>
+  </div>
+</div></div></section>
+
+<footer><div class="khung">
+  <a class="ten" href="#"><img src="gt/logo.png" alt="" style="width:30px;height:30px">K-Board</a>
+  <div>© 2026 K-Board · hệ sinh thái giáo dục KMath · <a href="https://kmath.io.vn">kmath.io.vn</a></div>
+  <div><a href="chinh-sach-rieng-tu.html">Chính sách riêng tư</a> · <a href="#tai-ve">Tải về</a> · <a href="#bang-gia">Bảng giá</a></div>
+</div></footer>
+
+<button id="lenDau" aria-label="Lên đầu trang"><svg viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="13" pathLength="1"/></svg>↑</button>
+
+<script>
+(function () {
+  var giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, g) { return (g || document).querySelector(s); };
+  var $$ = function (s, g) { return Array.prototype.slice.call((g || document).querySelectorAll(s)); };
+
+  // tách chữ tiêu đề thành từng từ để hiện lần lượt
+  $$('.chuTach').forEach(function (h) {
+    var i = 0;
+    h.innerHTML = h.textContent.split(' ').map(function (w) { return '<span class="w" style="--i:' + (i++) + '">' + w + '</span>'; }).join(' ');
+  });
+
+  // chữ môn: xoá rồi gõ lần lượt
+  var MON = ['Toán', 'Lý', 'Hoá', 'Sinh', 'Anh'], o = $('#mon'), iM = 0;
+  function go(t, xong) { var k = 0; (function b() { o.textContent = t.slice(0, k); if (k++ < t.length) setTimeout(b, 95); else setTimeout(xong, 1700); })(); }
+  function xoa(xong) { (function b() { var t = o.textContent; if (t) { o.textContent = t.slice(0, -1); setTimeout(b, 55); } else setTimeout(xong, 150); })(); }
+  if (!giam) setTimeout(function vong() { xoa(function () { iM = (iM + 1) % MON.length; go(MON[iM], vong); }); }, 1800);
+
+  // khẩu hiệu: sáng lần lượt Viết mượt tay → Vẽ chuẩn nét → Dạy thông minh
+  var sl = $$('.slogan span'), iS = 0;
+  sl[0].classList.add('on');
+  if (!giam) setInterval(function () { iS = (iS + 1) % 4; sl.forEach(function (s, k) { s.classList.toggle('on', iS === 3 || k === iS); }); }, 1400);
+
+  // cửa sổ K-Board: 3 cảnh tự chạy
+  var canh = $$('.cuaSo .canh'), nut = $$('#chuyenCanh button'), cHien = 0, hen;
+  function chon(i) {
+    cHien = i;
+    canh.forEach(function (c, k) {
+      c.classList.remove('on');
+      if (k === i) { void c.getBoundingClientRect(); c.classList.add('on'); }
+    });
+    nut.forEach(function (b, k) { b.classList.remove('on'); if (k === i) { void b.offsetWidth; b.classList.add('on'); } });
+  }
+  function tuDong() { clearInterval(hen); if (!giam) hen = setInterval(function () { chon((cHien + 1) % 3); }, 6000); }
+  nut.forEach(function (b, k) { b.addEventListener('click', function () { chon(k); tuDong(); }); });
+  tuDong();
+
+  // hình chóp S.ABCD (SA ⊥ đáy) xoay quanh trục đứng, cạnh khuất nét đứt
+  var gChop = $('#chop');
+  var P = { A: [-1, 0, -1], B: [1, 0, -1], C: [1, 0, 1], D: [-1, 0, 1], S: [-1, 1.15, -1] };
+  var CANH = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A'], ['S', 'A'], ['S', 'B'], ['S', 'C'], ['S', 'D'], ['A', 'C']];
+  function chieu(p, a) {
+    var x = p[0] * Math.cos(a) - p[2] * Math.sin(a), z = p[0] * Math.sin(a) + p[2] * Math.cos(a);
+    var y = p[1] * Math.cos(-.32) - z * Math.sin(-.32), z2 = p[1] * Math.sin(-.32) + z * Math.cos(-.32);
+    var k = 5 / (5 + z2);
+    return [800 + x * 300 * k, 820 - y * 300 * k, z2];
+  }
+  function veChop(goc) {
+    var Q = {}; Object.keys(P).forEach(function (k) { Q[k] = chieu(P[k], goc); });
+    var xa = ['A', 'B', 'C', 'D'].reduce(function (m, k) { return Q[k][2] > Q[m][2] ? k : m; }, 'A');
+    var h = '<polygon points="' + ['A', 'B', 'C', 'D'].map(function (k) { return Q[k][0] + ',' + Q[k][1]; }).join(' ') + '" fill="#5fe0b52e"/>';
+    CANH.forEach(function (e) {
+      var khuat = e[0] === xa || e[1] === xa || (e[0] === 'A' && e[1] === 'C');
+      var mau = e[0] === 'S' && e[1] === 'C' ? '#e0322f' : e[0] === 'S' && e[1] === 'A' ? '#ff8a1f' : '#0b5a46';
+      h += '<line x1="' + Q[e[0]][0] + '" y1="' + Q[e[0]][1] + '" x2="' + Q[e[1]][0] + '" y2="' + Q[e[1]][1] + '" stroke="' + mau + '" stroke-width="' + (khuat ? 4 : 6) + '"' + (khuat ? ' stroke-dasharray="16 12" opacity=".6"' : '') + ' stroke-linecap="round"/>';
+    });
+    var cx = (Q.A[0] + Q.B[0] + Q.C[0] + Q.D[0]) / 4;
+    Object.keys(Q).forEach(function (k) {
+      h += '<circle cx="' + Q[k][0] + '" cy="' + Q[k][1] + '" r="9" fill="#0b5a46"/><text x="' + (Q[k][0] + (Q[k][0] < cx ? -40 : 18)) + '" y="' + (Q[k][1] + (k === 'S' ? -20 : 40)) + '" font-size="38" font-weight="700" fill="#10221f" font-family="Be Vietnam Pro,sans-serif">' + k + '</text>';
+    });
+    gChop.innerHTML = h;
+  }
+  $('#goc').textContent = (Math.atan(1.15 / (2 * Math.SQRT2)) * 180 / Math.PI).toFixed(1).replace('.', ',') + '°';
+  veChop(.6);
+  (function quay(t) { if (canh[1].classList.contains('on')) veChop(.6 + t / 3000); if (!giam) requestAnimationFrame(quay); })(0);
+
+  // cửa sổ nghiêng → phẳng dần khi cuộn; nghiêng theo chuột
+  var cuaSo = $('#cuaSo'), mx = 0, my = 0;
+  function datCuaSo() {
+    if (giam || innerWidth < 640) return;
+    var p = Math.min(1, scrollY / 420);
+    cuaSo.style.transform = 'rotateX(' + (16 * (1 - p) + my * -3) + 'deg) rotateY(' + (mx * 4) + 'deg) scale(' + (.93 + .07 * p) + ')';
+  }
+  $('.sanKhau').addEventListener('mousemove', function (e) { var r = this.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; datCuaSo(); });
+  $('.sanKhau').addEventListener('mouseleave', function () { mx = my = 0; datCuaSo(); });
+
+  // hiện dần khi cuộn tới + đếm số
+  function dem(el) {
+    var den = +el.dataset.dem, sau = el.dataset.sau || '', t0 = performance.now();
+    (function b(t) { var p = Math.min(1, (t - t0) / 1800), v = Math.round(den * (1 - Math.pow(1 - p, 4))); el.textContent = v.toLocaleString('vi-VN') + sau; if (p < 1) requestAnimationFrame(b); })(t0);
+  }
+  var nhin = new IntersectionObserver(function (ds) {
+    ds.forEach(function (d) {
+      if (!d.isIntersecting) return;
+      d.target.classList.add('ra');
+      $$('.chuTach', d.target).forEach(function (h) { h.classList.add('ra'); });
+      $$('[data-dem]', d.target).forEach(function (el) { if (el.dataset.xong) return; el.dataset.xong = 1; if (giam) el.textContent = (+el.dataset.dem).toLocaleString('vi-VN') + (el.dataset.sau || ''); else dem(el); });
+      nhin.unobserve(d.target);
+    });
+  }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  $$('.hd').forEach(function (el) { nhin.observe(el); });
+
+  // ánh sáng theo chuột trên thẻ
+  $$('.o6').forEach(function (c) { c.addEventListener('mousemove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });
+
+  // nút: hút nhẹ theo chuột + gợn sóng
+  $$('.n:not(.sap)').forEach(function (b) {
+    b.addEventListener('mousemove', function (e) { if (giam) return; var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .18) + 'px)'; });
+    b.addEventListener('mouseleave', function () { b.style.transform = ''; });
+    b.addEventListener('click', function (e) { var r = b.getBoundingClientRect(), s = document.createElement('span'), d = Math.max(r.width, r.height); s.className = 'gon'; s.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px'; b.appendChild(s); setTimeout(function () { s.remove(); }, 700); });
+  });
+
+  // kéo so sánh trước / sau (tự lắc nhẹ khi mới thấy)
+  var keo = $('#keo'), dangKeo = false;
+  function datP(x) { var r = keo.getBoundingClientRect(); keo.style.setProperty('--p', Math.max(4, Math.min(96, (x - r.left) / r.width * 100)) + '%'); }
+  keo.addEventListener('pointerdown', function (e) { dangKeo = true; keo.setPointerCapture(e.pointerId); datP(e.clientX); });
+  keo.addEventListener('pointermove', function (e) { if (dangKeo) datP(e.clientX); });
+  keo.addEventListener('pointerup', function () { dangKeo = false; });
+  new IntersectionObserver(function (ds, ob) {
+    if (!ds[0].isIntersecting || giam) return; ob.disconnect();
+    var t0 = performance.now();
+    (function b(t) { var p = (t - t0) / 2200; if (p > 1 || dangKeo) return; keo.style.setProperty('--p', (50 + Math.sin(p * Math.PI * 2) * 28 * (1 - p)) + '%'); requestAnimationFrame(b); })(t0);
+  }, { threshold: .6 }).observe(keo);
+
+  // công thức: mã → hiển thị
+  var kytu = $('#kytu'); if (!giam) setInterval(function () { kytu.classList.toggle('doi'); }, 2200);
+
+  // chồng câu hỏi ngân hàng: thẻ trên cùng bay lên bảng, thẻ sau dồn lên
+  var cau = $$('#choCau .cau');
+  if (!giam) setInterval(function () {
+    var dau = cau.filter(function (c) { return c.dataset.v === '0'; })[0];
+    dau.classList.add('bay');
+    setTimeout(function () {
+      cau.forEach(function (c) { c.dataset.v = (+c.dataset.v + 2) % 3; });
+      dau.style.transition = 'none'; dau.classList.remove('bay'); void dau.offsetWidth; dau.style.transition = '';
+    }, 700);
+  }, 3200);
+
+  // bảng giá 1 người / nhóm (làm tròn nghìn như trong app)
+  var tien = function (v) { return v.toLocaleString('vi-VN') + 'đ'; };
+  function doiGia(h) {
+    $$('.gia .tien').forEach(function (el) {
+      var goc = +el.dataset.gia, moi = Math.round(goc * h / 1000) * 1000, the = el.parentNode, m = $('.moi[data-thang]', the);
+      el.innerHTML = tien(moi) + (el.dataset.ky ? '<small>' + el.dataset.ky + '</small>' : '');
+      el.classList.remove('doi'); void el.offsetWidth; el.classList.add('doi');
+      $('.cu', the).textContent = h < 1 ? tien(goc) : '';
+      if (m) m.textContent = '≈ ' + tien(Math.round(moi / +m.dataset.thang / 100) * 100) + ' / tháng';
+    });
+  }
+  var cn = $('#chonNguoi'), truot = $('.truot', cn), nutN = $$('button', cn);
+  function dat(b) { truot.style.left = b.offsetLeft + 'px'; truot.style.width = b.offsetWidth + 'px'; }
+  nutN.forEach(function (b) { b.addEventListener('click', function () { nutN.forEach(function (x) { x.classList.toggle('on', x === b); }); dat(b); doiGia(+b.dataset.h); }); });
+  doiGia(1); requestAnimationFrame(function () { dat(nutN[0]); });
+  addEventListener('resize', function () { dat($('button.on', cn)); });
+
+  // hỏi đáp
+  $$('#hoi .muc').forEach(function (m) { $('button', m).addEventListener('click', function () { m.classList.toggle('mo'); }); });
+
+  // thanh trên (tối trên hero, sáng ở dưới), tiến độ, mục đang xem, lên đầu
+  var bt = $('#bt'), td = $('#tienDo'), len = $('#lenDau'), vien = $('#lenDau rect'), hero = $('.hero'), menu = $$('#menu a');
+  var muc = menu.map(function (a) { return $(a.getAttribute('href')); });
+  function cuon() {
+    var y = scrollY, H = document.documentElement.scrollHeight - innerHeight, p = H > 0 ? y / H : 0;
+    var quaHero = hero.getBoundingClientRect().bottom < 90;
+    bt.classList.toggle('cuon', y > 20 && !quaHero);
+    bt.classList.toggle('sang', quaHero);
+    td.style.width = (p * 100) + '%';
+    len.classList.toggle('hien', y > 700);
+    vien.style.strokeDashoffset = 1 - p;
+    var dang = -1; muc.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < innerHeight * .4) dang = i; });
+    menu.forEach(function (a, i) { a.classList.toggle('on', i === dang); });
+    datCuaSo();
+  }
+  addEventListener('scroll', cuon, { passive: true }); cuon();
+  len.addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
