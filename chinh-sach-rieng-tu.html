@@ -16,7 +16,7 @@
 <body>
 <main>
   <h1>Chính sách quyền riêng tư của K-Board</h1>
-  <div class="ngay">Áp dụng cho ứng dụng K-Board trên Windows, iPad và bản web. Cập nhật: 16/12/2026.</div>
+  <div class="ngay">Áp dụng cho ứng dụng K-Board trên Windows, iPad, máy tính bảng Android (Google Play) và bản web. Cập nhật: 16/12/2026.</div>
 
   <h2>1. K-Board là gì</h2>
   <p>K-Board là bảng dạy học Toán: viết tay, vẽ đồ thị, hình học, chèn công thức. Ứng dụng không có quảng cáo và không bán dữ liệu của bất kỳ ai.</p>
@@ -25,14 +25,14 @@
   <ul>
     <li>Trang viết, thư mục, cài đặt bút và các mẫu chữ viết tay mà ứng dụng học từ lần sửa của bạn đều được lưu <b>ngay trên thiết bị</b> (bộ nhớ của ứng dụng). Chúng không được gửi lên máy chủ của K-Board.</li>
     <li>Tính năng "Làm đẹp chữ" nhận dạng chữ viết tay <b>ngay trên máy</b>. Trên iPad, ứng dụng dùng thư viện Google ML Kit chạy cục bộ; nét viết không được gửi đi.</li>
-    <li>Gỡ ứng dụng sẽ xoá các dữ liệu này. Hãy dùng chức năng Sao lưu (tệp trên máy hoặc Google Drive của bạn) nếu muốn giữ lại.</li>
+    <li>Trên máy tính bảng Android, tệp bạn xuất (PDF, ảnh, video, bản sao lưu) được lưu vào thư mục <b>Tải về/K-Board</b> của máy; ứng dụng không cần quyền đọc các tệp khác.</li> Hãy dùng chức năng Sao lưu (tệp trên máy hoặc Google Drive của bạn) nếu muốn giữ lại.</li>
   </ul>
 
   <h2>3. Dữ liệu chỉ gửi đi khi bạn dùng tính năng cần mạng</h2>
   <ul>
     <li><b>Đăng nhập tài khoản</b> (không bắt buộc): khi bạn đăng nhập, địa chỉ email và mã tài khoản được xử lý qua Google Firebase để mở các tính năng của tài khoản (ví dụ ngân hàng câu hỏi). Không đăng nhập thì ứng dụng vẫn dùng được ở chế độ Khách.</li>
     <li><b>Dùng thử và kích hoạt</b>: để tính 7 ngày dùng thử và kích hoạt bản quyền, ứng dụng tạo một <b>mã máy</b> (dạng KB-XXXX-XXXX). Trên Windows, mã này được băm một chiều (SHA-256) từ mã định danh cài đặt Windows, nên không thể suy ngược ra thông tin phần cứng hay danh tính của bạn. Mã máy, ngày bắt đầu dùng thử, loại thiết bị (ví dụ "App Windows") và tình trạng kích hoạt được lưu trên Google Firebase. Thông tin này chỉ dùng để kích hoạt, không dùng cho quảng cáo.</li>
-    <li><b>Micrô và quay màn hình</b> (chỉ khi bạn bấm "Quay bài giảng" trong Lớp học): hình và tiếng được ghi thành tệp <b>ngay trên máy</b>, không gửi đi đâu.</li>
+    <li><b>Micrô và quay màn hình</b> (chỉ khi bạn bấm "Quay video bảng", hoặc bật micro khi xuất video "Phát lại nét"): hình và tiếng được ghi thành tệp <b>ngay trên máy</b>, không gửi đi đâu. Trên Android, ứng dụng xin quyền micrô vào đúng lúc đó; bạn có thể từ chối mà vẫn xuất được video không tiếng.</li>
     <li><b>Cập nhật ứng dụng</b>: ứng dụng tải bản K-Board mới từ GitHub Pages. Việc tải này không kèm thông tin cá nhân.</li>
     <li><b>Phông chữ</b>: một số phông chữ viết tay được tải từ Google Fonts khi bạn chọn dùng chúng.</li>
     <li><b>Mô hình nhận dạng chữ</b> (iPad): mô hình tiếng Việt khoảng 20 MB được tải một lần từ Google, sau đó chạy không cần mạng.</li>
@@ -53,8 +53,9 @@
   <h2>5. Trẻ em</h2>
   <p>K-Board dùng được cho học sinh mà không cần tài khoản. Ứng dụng không cố ý thu thập thông tin cá nhân của trẻ em.</p>
 
-  <h2>6. Quyền của bạn</h2>
-  <p>Bạn có thể xoá dữ liệu trên máy bất cứ lúc nào bằng cách xoá trang viết hoặc gỡ ứng dụng. Muốn xoá tài khoản đã đăng nhập, hãy liên hệ theo địa chỉ dưới đây.</p>
+  <h2 id="xoa-tai-khoan">6. Quyền của bạn · Xoá tài khoản</h2>
+  <p>Bạn có thể xoá dữ liệu trên máy bất cứ lúc nào bằng cách xoá trang viết hoặc gỡ ứng dụng.</p>
+  <p><b>Xoá tài khoản K-Board / KMath:</b> gửi email tới địa chỉ ở mục 7 từ chính Gmail của tài khoản, tiêu đề "Xoá tài khoản K-Board". Trong vòng 7 ngày, chúng tôi xoá email, tên hiển thị, mã máy, lịch sử dùng thử và thông tin gói gắn với tài khoản trên Google Firebase. Bài giảng nằm trên máy và trong Google Drive của bạn không bị ảnh hưởng (bạn tự quản lý). Thông tin giao dịch chuyển khoản có thể được giữ lại theo quy định kế toán.</p>
 
   <h2>7. Liên hệ</h2>
   <p>Email: <b>dangkhoa27sgu@gmail.com</b></p>
