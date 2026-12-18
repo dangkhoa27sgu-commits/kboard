@@ -1,0 +1,51 @@
+{
+ "ten": "pix2text-mfr (breezedeus, MIT) — int8",
+ "nguon": "https://huggingface.co/breezedeus/pix2text-mfr",
+ "giayPhep": "MIT",
+ "anh": {
+  "w": 384,
+  "h": 384,
+  "mean": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "std": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "batDau": 2,
+ "ketThuc": 2,
+ "dem": 0,
+ "toiDa": 200,
+ "encoder": {
+  "tep": "encoder_q8.onnx",
+  "co": 23083189,
+  "sha256": "1124fd88ccfa7a8660dd94422c988b253e193d1c8dba346e17fcb90dcc5a8a6a"
+ },
+ "decoder": {
+  "tep": "decoder_q8.onnx",
+  "co": 7989871,
+  "sha256": "b8fcaac25f6741162e49f70b8c24eb44e08e840921ac181481fdafeddf98f894"
+ },
+ "tokenizer": {
+  "tep": "tokenizer.json",
+  "co": 39161,
+  "sha256": "3e2ab757277d22639bec28c9d7972e352d3d1dba223051fa674002dc5ab64df3"
+ },
+ "ort": {
+  "ban": "1.31.1",
+  "mjs": {
+   "tep": "ort-1.31.1.wasm.bundle.min.mjs",
+   "co": 77024,
+   "sha256": "51bd7168175767324ab0acfcfc4ca94a096a3826e3ebac9ccc4f195eb865f8dd"
+  },
+  "wasm": {
+   "tep": "ort-1.31.1-simd-threaded.wasm",
+   "co": 14848852,
+   "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+  }
+ }
+}

@@ -1,0 +1,4 @@
+Mô hình: pix2text-mfr (breezedeus, MIT) — int8
+Nguồn: https://huggingface.co/breezedeus/pix2text-mfr
+Giấy phép: MIT (breezedeus/pix2text-mfr). Lượng tử hoá int8 bởi K-Board (scripts/mohinh-ctv.py).
+Bộ chạy: onnxruntime-web 1.31.1 (Microsoft, giấy phép MIT).
