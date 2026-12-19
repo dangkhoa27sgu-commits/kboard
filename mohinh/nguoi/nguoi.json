@@ -1,0 +1,19 @@
+{
+ "ban": "1.5.0",
+ "giayPhep": "Apache-2.0 (Google MediaPipe)",
+ "js": {
+  "tep": "vision-1.5.0.js",
+  "co": 345233,
+  "sha256": "67b4ad679449712b3711f2979a580f893980e05e6ccec74c89149094387ed8b4"
+ },
+ "wasm": {
+  "tep": "vision-1.5.0.wasm",
+  "co": 13793926,
+  "sha256": "19a52123f13011bc106556d5c40f5deda922e01220ebb9acca9b2c7292bd0122"
+ },
+ "mohinh": {
+  "tep": "selfie_segmenter_landscape.tflite",
+  "co": 250177,
+  "sha256": "490e9ea734313e0de10fa0cd9e3c6133e36ea4db2b7a49bde9ef019f72796b8e"
+ }
+}
